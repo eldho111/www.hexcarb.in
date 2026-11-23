@@ -10,7 +10,7 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261202a";
+  var STAMP = "?v=20261202d";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
@@ -85,7 +85,8 @@
     var barEl = document.querySelector("[data-hc-film-bar]");
     var beat = -1;
 
-    var GOES = ["", "", "", "#hexflow-a", "#hexflow-a", "#hexweave", "#hexink", "#hextim", "#hexblend", "#hexflow-s", ""];
+    var GOES = ["", "", "", "#hexflow-a", "#hexflow-a", "#hexweave", "#hexink", "#hextim", "#hexflow-a", "#hexflow-s", ""];
+    var indexEl = document.querySelector("[data-hc-film-index]");
     var linkEl = document.querySelector("[data-hc-film-link]");
     el.style.cursor = "pointer";
     el.title = "See the products";
@@ -93,10 +94,22 @@
 
     function say(now) {
       if (now === beat) return;
-      if (linkEl) linkEl.setAttribute("href", "/shop.html" + (GOES[now] || ""));
       var same = beat >= 0 && STORY[beat][1] === STORY[now][1];
+      var first = beat < 0;
       beat = now;
-      if (whatEl) whatEl.textContent = STORY[now][1];
+      function name() {
+        if (linkEl) linkEl.setAttribute("href", "/shop.html" + (GOES[beat] || ""));
+        if (whatEl) whatEl.textContent = STORY[beat][1];
+        if (indexEl) indexEl.textContent = ("0" + (beat % 10 + 1)).slice(-2);
+        if (linkEl) linkEl.classList.remove("is-out");
+      }
+      /* the name slips out and the next one slips in, so it changes with the film rather than snapping */
+      if (linkEl && !same && !first) {
+        linkEl.classList.add("is-out");
+        window.setTimeout(name, 260);
+      } else {
+        name();
+      }
       if (captionEl && !same) {
         captionEl.classList.remove("is-in");
         window.setTimeout(function () { captionEl.textContent = STORY[beat][2]; captionEl.classList.add("is-in"); }, 180);
