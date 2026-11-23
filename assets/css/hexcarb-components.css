@@ -5184,6 +5184,57 @@ main section.hc-section[id] {
   }
 }
 
+/* "See products": the cue on cards, and the link beside the hero film */
+.hc-card-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  font: 600 0.78rem/1 var(--font-heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.hc-card-go span {
+  transition: transform 0.2s ease;
+}
+
+a:hover > .hc-card-go span,
+.hc-card-go:hover span {
+  transform: translateX(4px);
+}
+
+/* on the use cards the link covers the whole card, so the picture and the words both lead to products */
+.hc-use {
+  position: relative;
+}
+
+.hc-card-go--cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hc-card-go--cover:focus-visible {
+  outline: 2px solid var(--hc-focus-ring);
+  outline-offset: 3px;
+}
+
+a.hc-film-scale {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hc-film-go {
+  font: 600 0.72rem/1 var(--font-heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--hc-signal-text, currentColor);
+}
+
 /* --- TEMPORARY (local preview only): accent colour chooser --- */
 :root[data-signal="cobalt"], :root[data-signal="cobalt"] .hc-app-card, :root[data-signal="cobalt"] .hc-graphite { --hc-signal: #2563eb; --hc-signal-text: #2563eb; }
 :root[data-signal="teal"], :root[data-signal="teal"] .hc-app-card, :root[data-signal="teal"] .hc-graphite { --hc-signal: #007f86; --hc-signal-text: #007f86; }

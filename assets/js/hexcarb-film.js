@@ -10,10 +10,11 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261201h";
+  var STAMP = "?v=20261202a";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
+  var LEADS = { dispersion: "#hexflow-a", debundle: "#hexflow-a", fibre: "#hexweave", tim: "#hextim", hybrid: "#hexblend" };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PHONE = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
   if (!document.createElement("video").canPlayType) return;
@@ -84,8 +85,15 @@
     var barEl = document.querySelector("[data-hc-film-bar]");
     var beat = -1;
 
+    var GOES = ["", "", "", "#hexflow-a", "#hexflow-a", "#hexweave", "#hexink", "#hextim", "#hexblend", "#hexflow-s", ""];
+    var linkEl = document.querySelector("[data-hc-film-link]");
+    el.style.cursor = "pointer";
+    el.title = "See the products";
+    el.addEventListener("click", function () { window.location.href = "/shop.html" + (GOES[beat < 0 ? 0 : beat] || ""); });
+
     function say(now) {
       if (now === beat) return;
+      if (linkEl) linkEl.setAttribute("href", "/shop.html" + (GOES[now] || ""));
       var same = beat >= 0 && STORY[beat][1] === STORY[now][1];
       beat = now;
       if (whatEl) whatEl.textContent = STORY[now][1];
@@ -151,6 +159,12 @@
     var v = video(BASE + kind, true);
     v.poster = BASE + kind + ".jpg" + STAMP;
     el.appendChild(v);
+    /* a scene that is not already inside a link leads to the matching products */
+    if (!el.closest("a") && !el.closest(".hc-use")) {
+      el.style.cursor = "pointer";
+      el.title = "See the products";
+      el.addEventListener("click", function () { window.location.href = "/shop.html" + (LEADS[kind] || ""); });
+    }
     watch.observe(el);
   });
 })();
