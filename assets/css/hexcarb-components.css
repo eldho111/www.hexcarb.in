@@ -4543,7 +4543,7 @@ select:focus-visible {
 
 /* --- The signal colour in words: one word of a headline, and small tags --- */
 :root[data-theme="dark"] {
-  --hc-signal-text: #ab7dff;
+  --hc-signal-text: #7a00ff;
 }
 
 .hc-heading-hero[data-hc-signal-word="3"] .hc-word:nth-child(3),
@@ -4561,7 +4561,7 @@ select:focus-visible {
 .hc-graphite .hc-tag,
 .hc-graphite .hc-signal-word,
 .hc-closing .hc-signal-word {
-  --hc-signal-text: #ab7dff;
+  --hc-signal-text: #7a00ff;
 }
 
 /* --- Phones: nothing smaller than 11px, sliders tall enough for a thumb --- */
