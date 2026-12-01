@@ -10,18 +10,18 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261202e";
+  var STAMP = "?v=20261203a";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
-  var LEADS = { dispersion: "#hexflow-a", debundle: "#hexflow-a", fibre: "#hexweave", tim: "#hextim", hybrid: "#hexblend" };
+  var LEADS = { dispersion: "#hexflow-a", debundle: "#hexflow-a", fibre: "#hexweave", tim: "#hextim", hybrid: "#hexblend", shield: "#hexshield", "use-battery": "#hexflow-s", "use-film": "#hexink", "use-composite": "#hexblend" };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PHONE = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
   if (!document.createElement("video").canPlayType) return;
 
   function dark() { return document.documentElement.getAttribute("data-theme") === "dark"; }
 
-  function video(src, loop) {
+  function video(src, loop, full) {
     var v = document.createElement("video");
     v.muted = true;
     v.loop = !!loop;
@@ -30,7 +30,7 @@
     v.setAttribute("playsinline", "");
     v.setAttribute("aria-hidden", "true");
     v.preload = "none";
-    v.src = src + (PHONE ? "_phone" : "") + ".mp4" + STAMP;
+    v.src = src + (PHONE && !full ? "_phone" : "") + ".mp4" + STAMP;      /* a large panel always takes the full-size film */
     return v;
   }
 
@@ -51,23 +51,19 @@
     });
   }, { rootMargin: "200px" });
 
-  /* ---- the hero film: one video that runs from the single nanotube to the battery
-     electrode and back to the single nanotube, so it loops without a seam ---- */
+  /* ---- the hero film: one video that runs from the single nanotube out to the tangle it is made as,
+     into liquid, apart into free tubes, and back to the single nanotube, so it loops without a seam ---- */
   var STORY = [
     /* [from second, label beside the film, caption under the headline] */
     [0.0, "Single-walled carbon nanotube", "One nanotube: 1.5 nm across, 7,500 times as long."],
-    [4.2, "Nanotube rope (bundle of seven)", "Left alone, they cling together in ropes."],
-    [10.3, "As made: tangled bundles", "As made: tangled into clumps, most tubes buried."],
-    [15.3, "Debundling in liquid", "Debundling: the step that makes them usable."],
-    [22.3, "Nanotube dispersion", "Dispersed: every tube free, and never still."],
-    [25.7, "Nanotube fibre", "Aligned and spun into fibre."],
-    [31.9, "Nanotube thin film", "Coated into a conducting film."],
-    [37.3, "Thermal interface: aligned nanotubes", "Stood on end, from chip to heat sink."],
-    [43.7, "Composite panel: EMI shielding", "Cast into panels that absorb signals."],
-    [51.1, "Battery electrode", "Wired through battery electrodes."],
-    [60.8, "Single-walled carbon nanotube", "One nanotube: 1.5 nm across, 7,500 times as long."]
+    [6.5, "Nanotube bundle", "Left alone, they cling together in bundles."],
+    [14.0, "As made: tangled bundles", "As made: tangled into clumps, most tubes buried."],
+    [25.0, "Debundling in liquid", "Debundling: the step that makes them usable."],
+    [37.0, "Nanotube dispersion", "Dispersed: every tube free, and never still."],
+    [44.5, "Single-walled carbon nanotube", "One nanotube: 1.5 nm across, 7,500 times as long."]
   ];
-  var LENGTH = 62.58;
+  var LENGTH = 51.0;
+  var STAGES = 5;                                           /* the last entry is the first again */
 
   function hero(el) {
     el.removeAttribute("data-hc-3d");
@@ -85,7 +81,7 @@
     var barEl = document.querySelector("[data-hc-film-bar]");
     var beat = -1;
 
-    var GOES = ["", "", "", "#hexflow-a", "#hexflow-a", "#hexweave", "#hexink", "#hextim", "#hexshield", "#hexflow-s", ""];
+    var GOES = ["", "", "", "#hexflow-a", "#hexflow-a", ""];
     var indexEl = document.querySelector("[data-hc-film-index]");
     var linkEl = document.querySelector("[data-hc-film-link]");
     el.style.cursor = "pointer";
@@ -100,7 +96,7 @@
       function name() {
         if (linkEl) linkEl.setAttribute("href", "/shop.html" + (GOES[beat] || ""));
         if (whatEl) whatEl.textContent = STORY[beat][1];
-        if (indexEl) indexEl.textContent = ("0" + (beat % 10 + 1)).slice(-2);
+        if (indexEl) indexEl.textContent = ("0" + (beat % STAGES + 1)).slice(-2);
         if (linkEl) linkEl.classList.remove("is-out");
       }
       /* the name slips out and the next one slips in, so it changes with the film rather than snapping */
@@ -125,14 +121,14 @@
     }
     v.addEventListener("timeupdate", tick);
 
-    /* dark mode, for now: the ten stages of the film as stills on the dark stage, one after another.
+    /* dark mode, for now: the five stages of the film as stills on the dark stage, one after another.
        The dark-stage film takes their place when it is rendered. */
     var stills = null, at = 0, timer = null;
     function stage(i) {
       at = i;
       Array.prototype.forEach.call(stills.children, function (img, k) { img.classList.toggle("is-on", k === i); });
       say(i);
-      if (barEl) barEl.style.transform = "scaleX(" + ((i + 1) / 10).toFixed(4) + ")";
+      if (barEl) barEl.style.transform = "scaleX(" + ((i + 1) / STAGES).toFixed(4) + ")";
     }
     function theme() {
       if (dark()) {
@@ -140,7 +136,7 @@
         if (!stills) {
           stills = document.createElement("div");
           stills.className = "hc-film-stills";
-          for (var i = 1; i <= 10; i++) {
+          for (var i = 1; i <= STAGES; i++) {
             var img = document.createElement("img");
             img.alt = "";
             img.decoding = "async";
@@ -150,7 +146,7 @@
           el.appendChild(stills);
         }
         stage(at);
-        if (!timer && !REDUCED) timer = window.setInterval(function () { if (el.hcSeen !== false) stage((at + 1) % 10); }, 4800);
+        if (!timer && !REDUCED) timer = window.setInterval(function () { if (el.hcSeen !== false) stage((at + 1) % STAGES); }, 4800);
       } else {
         if (timer) { window.clearInterval(timer); timer = null; }
         beat = -1;
@@ -169,7 +165,7 @@
     el.removeAttribute("data-hc-3d");
     el.setAttribute("data-hc-loop", kind);
     el.classList.add("hc-loop");
-    var v = video(BASE + kind, true);
+    var v = video(BASE + kind, true, el.classList.contains("hc-work-media"));
     v.poster = BASE + kind + ".jpg" + STAMP;
     el.appendChild(v);
     /* a scene that is not already inside a link leads to the matching products */

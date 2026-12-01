@@ -4543,7 +4543,7 @@ select:focus-visible {
 
 /* --- The signal colour in words: one word of a headline, and small tags --- */
 :root[data-theme="dark"] {
-  --hc-signal-text: #a78bfa;
+  --hc-signal-text: #ab7dff;
 }
 
 .hc-heading-hero[data-hc-signal-word="3"] .hc-word:nth-child(3),
@@ -4561,7 +4561,7 @@ select:focus-visible {
 .hc-graphite .hc-tag,
 .hc-graphite .hc-signal-word,
 .hc-closing .hc-signal-word {
-  --hc-signal-text: #a78bfa;
+  --hc-signal-text: #ab7dff;
 }
 
 /* --- Phones: nothing smaller than 11px, sliders tall enough for a thumb --- */
@@ -5362,48 +5362,259 @@ h2 > .hc-tag {
   vertical-align: middle;
 }
 
-/* --- TEMPORARY (local preview only): accent colour chooser --- */
-:root[data-signal="cobalt"], :root[data-signal="cobalt"] .hc-app-card, :root[data-signal="cobalt"] .hc-graphite { --hc-signal: #2563eb; --hc-signal-text: #2563eb; }
-:root[data-signal="teal"], :root[data-signal="teal"] .hc-app-card, :root[data-signal="teal"] .hc-graphite { --hc-signal: #007f86; --hc-signal-text: #007f86; }
-:root[data-signal="burnt"], :root[data-signal="burnt"] .hc-app-card, :root[data-signal="burnt"] .hc-graphite { --hc-signal: #c2410c; --hc-signal-text: #c2410c; }
-:root[data-signal="copper"], :root[data-signal="copper"] .hc-app-card, :root[data-signal="copper"] .hc-graphite { --hc-signal: #b87333; --hc-signal-text: #b87333; }
-:root[data-signal="emerald"], :root[data-signal="emerald"] .hc-app-card, :root[data-signal="emerald"] .hc-graphite { --hc-signal: #047857; --hc-signal-text: #047857; }
-:root[data-signal="cyan"], :root[data-signal="cyan"] .hc-app-card, :root[data-signal="cyan"] .hc-graphite { --hc-signal: #0891b2; --hc-signal-text: #0891b2; }
-:root[data-signal="crimson"], :root[data-signal="crimson"] .hc-app-card, :root[data-signal="crimson"] .hc-graphite { --hc-signal: #be123c; --hc-signal-text: #be123c; }
-:root[data-signal="ember"], :root[data-signal="ember"] .hc-app-card, :root[data-signal="ember"] .hc-graphite { --hc-signal: #ff5a1f; --hc-signal-text: #ff5a1f; }
-:root[data-signal="none"], :root[data-signal="none"] .hc-app-card, :root[data-signal="none"] .hc-graphite { --hc-signal: #8c8c8c; --hc-signal-text: #8c8c8c; }
+/* =============================================================== where it goes to work: large film panels
+   Five panels, each filled by its own looping film. Two uneven rows (wide beside narrow, then narrow beside wide)
+   and one cinematic panel the full width beneath. The films are rendered on white, so the panels stay white in both themes. */
+.hc-work {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.4rem);
+}
 
-.hc-signal-picker {
-  position: fixed;
-  left: 12px;
-  bottom: 12px;
-  z-index: 200;
+.hc-work-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  grid-column: span 6;
+  min-height: clamp(340px, 34vw, 540px);
+  border-radius: var(--radius-lg, 24px);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.08);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease;
+}
+
+.hc-work-panel--a,
+.hc-work-panel--d { grid-column: span 7; }
+
+.hc-work-panel--b,
+.hc-work-panel--c { grid-column: span 5; }
+
+.hc-work-panel--wide {
+  grid-column: 1 / -1;
+  justify-content: center;
+  min-height: clamp(300px, 30vw, 480px);
+}
+
+.hc-work-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #fff;
+}
+
+.hc-work-media video {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* a soft white fade under the words, so they read over the film */
+.hc-work-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.8) 70%, #fff 100%);
+}
+
+.hc-work-panel--wide::after {
+  background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.86) 30%, rgba(255, 255, 255, 0) 60%);
+}
+
+.hc-work-top {
+  position: absolute;
+  top: clamp(1rem, 2vw, 1.6rem);
+  left: clamp(1.1rem, 2.4vw, 2rem);
+  right: clamp(1.1rem, 2.4vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.hc-work-num {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(17, 17, 17, 0.4);
+}
+
+.hc-work-family {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #111;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hc-work-body {
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  max-width: 34rem;
+}
+
+.hc-work-panel--wide .hc-work-body { max-width: 30rem; }
+
+.hc-work-body h3 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.hc-work-body p {
+  margin: 0 0 1.1rem;
+  max-width: 30rem;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  color: #454545;
+}
+
+.hc-work-links {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hc-work-go {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  max-width: calc(100vw - 24px);
-  padding: 8px 10px;
-  background: #ffffff;
-  border: 1px solid #000000;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
   border-radius: 999px;
-  font: 600 11px/1 var(--font-heading);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #000000;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  background: rgba(255, 255, 255, 0.82);
+  color: #111;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
-.hc-signal-picker button {
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #000000;
-  cursor: pointer;
+.hc-work-go span { transition: transform 0.3s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hc-work-panel:hover {
+    transform: translateY(-4px);
+    border-color: var(--hc-accent, #111);
+    box-shadow: 0 28px 60px rgba(17, 17, 17, 0.14);
+  }
+
+  .hc-work-panel:hover .hc-work-media video { transform: scale(1.045); }
+
+  a.hc-work-panel:hover .hc-work-go,
+  a.hc-work-go:hover {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+  }
+
+  a.hc-work-panel:hover .hc-work-go span,
+  a.hc-work-go:hover span { transform: translateX(4px); }
 }
 
-.hc-signal-picker button[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px #000000;
+.hc-work-panel:focus-visible,
+.hc-work-go:focus-visible {
+  outline: 2px solid var(--hc-accent, #111);
+  outline-offset: 3px;
 }
 
+:root[data-theme="dark"] .hc-work-panel {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+}
+
+@media (max-width: 1024px) {
+  .hc-work-panel--a,
+  .hc-work-panel--b,
+  .hc-work-panel--c,
+  .hc-work-panel--d { grid-column: span 6; }
+}
+
+@media (max-width: 760px) {
+  .hc-work-panel,
+  .hc-work-panel--a,
+  .hc-work-panel--b,
+  .hc-work-panel--c,
+  .hc-work-panel--d { grid-column: 1 / -1; min-height: max(360px, 84vw); }
+
+  .hc-work-panel--wide { justify-content: flex-end; min-height: max(380px, 92vw); }
+
+  .hc-work-panel--wide::after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.82) 64%, #fff 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-work-panel,
+  .hc-work-media video,
+  .hc-work-go,
+  .hc-work-go span { transition: none; }
+
+  .hc-work-panel:hover { transform: none; }
+  .hc-work-panel:hover .hc-work-media video { transform: none; }
+}
+
+
+/* the film in each panel is left clear: nothing is laid over it. The words sit on plain white beneath it. */
+.hc-work-panel {
+  justify-content: flex-start;
+}
+
+.hc-work-panel::after,
+.hc-work-panel--wide::after {
+  content: none;
+}
+
+.hc-work-media {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  flex: 1 1 auto;
+  min-height: clamp(210px, 22vw, 360px);
+}
+
+.hc-work-body {
+  position: relative;
+  flex: 0 0 auto;
+  max-width: none;
+  background: #fff;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.hc-work-top {
+  z-index: 1;
+}
+
+.hc-work-family {
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.hc-work-num {
+  -webkit-text-stroke: 1px rgba(17, 17, 17, 0.55);
+}
+
+@media (max-width: 760px) {
+  .hc-work-panel,
+  .hc-work-panel--a,
+  .hc-work-panel--b,
+  .hc-work-panel--c,
+  .hc-work-panel--d { min-height: 0; }
+
+  .hc-work-media { min-height: 68vw; }
+}

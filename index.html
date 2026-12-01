@@ -28,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261202e" />
-  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261202e" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261203d" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261203d" />
   <link rel="stylesheet" href="/assets/css/hexcarb-signature.css?v=20261202e" />
 
   <script type="application/ld+json">
@@ -102,7 +102,7 @@
         <div class="hc-film-window">
           <div class="hc-3d hc-stage-scene" data-hc-3d="journey" data-hc-3d-view="hero"></div>
           <a class="hc-film-scale" href="/shop.html" data-hc-film-link>
-            <span class="hc-film-index" aria-hidden="true"><span data-hc-film-index>01</span><i></i><span>10</span></span>
+            <span class="hc-film-index" aria-hidden="true"><span data-hc-film-index>01</span><i></i><span>05</span></span>
             <span class="hc-film-what" data-hc-film-what data-names='["Single-walled carbon nanotube","Nanotube rope (bundle of seven)","As made: tangled bundles","Debundling in liquid","Nanotube dispersion","Nanotube fibre","Nanotube thin film","Thermal interface: aligned nanotubes","Thermal interface layer on a chip","Composite panel: EMI shielding","Composite panel: crack bridging","Battery electrode"]'></span>
             <span class="hc-film-scalebar" data-hc-film-scalebar></span>
             <span class="hc-film-scalelabel" data-hc-film-scale></span>
@@ -174,44 +174,74 @@
           <h2>Where it goes to work.</h2>
         </div>
 
-        <div class="hc-app-cards hc-monument-grid" data-hc-monument-grid>
-          <a class="hc-app-card hc-reveal" href="/shop.html#hexflow-a" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"dispersions"}'>
-            <div class="hc-3d hc-app-card-scene" data-hc-3d="dispersion"></div>
-            <h3>Dispersions</h3>
-            <p>Long nanotubes, evenly suspended. Ready to coat, print or mix.</p>
-            <span class="hc-card-go">See products <span aria-hidden="true">&rarr;</span></span>
+        <div class="hc-work">
+          <div class="hc-work-panel hc-work-panel--a hc-reveal">
+            <div class="hc-work-media" data-hc-3d="use-battery"></div>
+            <div class="hc-work-top"><span class="hc-work-num" aria-hidden="true">01</span><span class="hc-work-family">HexFlow</span></div>
+            <div class="hc-work-body">
+              <h3>Battery dispersions</h3>
+              <p>Nanotubes dispersed and ready to wire an electrode, for lithium-ion and for lead-acid.</p>
+              <span class="hc-work-links">
+                <a class="hc-work-go" href="/shop.html#hexflow-s" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"battery_lithium_ion"}'>Lithium-ion <span aria-hidden="true">&rarr;</span></a>
+                <a class="hc-work-go" href="/shop.html#hexflow-a" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"battery_lead_acid"}'>Lead-acid <span aria-hidden="true">&rarr;</span></a>
+              </span>
+            </div>
+          </div>
+
+          <a class="hc-work-panel hc-work-panel--b hc-reveal" href="/shop.html#hexweave" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"fibers"}'>
+            <div class="hc-work-media" data-hc-3d="fibre"></div>
+            <div class="hc-work-top"><span class="hc-work-num" aria-hidden="true">02</span><span class="hc-work-family">HexHelo</span></div>
+            <div class="hc-work-body">
+              <h3>Fibers</h3>
+              <p>Aligned nanotubes, spun into conductive yarn.</p>
+              <span class="hc-work-go">See products <span aria-hidden="true">&rarr;</span></span>
+            </div>
           </a>
 
-          <a class="hc-app-card hc-reveal" href="/shop.html#hexweave" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"fibers"}'>
-            <div class="hc-3d hc-app-card-scene" data-hc-3d="fibre"></div>
-            <h3>Fibers</h3>
-            <p>Aligned nanotubes, spun into conductive yarn.</p>
-            <span class="hc-card-go">See products <span aria-hidden="true">&rarr;</span></span>
+          <a class="hc-work-panel hc-work-panel--c hc-reveal" href="/shop.html#hexink" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"thin_films"}'>
+            <div class="hc-work-media" data-hc-3d="use-film"></div>
+            <div class="hc-work-top"><span class="hc-work-num" aria-hidden="true">03</span><span class="hc-work-family">HexSkin</span></div>
+            <div class="hc-work-body">
+              <h3>Thin films</h3>
+              <p>Coated or printed into a conducting film.</p>
+              <span class="hc-work-go">See products <span aria-hidden="true">&rarr;</span></span>
+            </div>
           </a>
 
-          <a class="hc-app-card hc-reveal" href="/shop.html#hextim" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"thermal_interface_materials"}'>
-            <div class="hc-3d hc-app-card-scene" data-hc-3d="tim"></div>
-            <h3>Thermal Interface</h3>
-            <p>Heat carried along the nanotube axis, from chip to sink.</p>
-            <span class="hc-card-go">See products <span aria-hidden="true">&rarr;</span></span>
+          <a class="hc-work-panel hc-work-panel--d hc-reveal" href="/shop.html#hextim" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"thermal_interface_materials"}'>
+            <div class="hc-work-media" data-hc-3d="tim"></div>
+            <div class="hc-work-top"><span class="hc-work-num" aria-hidden="true">04</span><span class="hc-work-family">HexTIM</span></div>
+            <div class="hc-work-body">
+              <h3>Thermal interface materials</h3>
+              <p>Heat carried along the nanotube axis, from chip to sink.</p>
+              <span class="hc-work-go">See products <span aria-hidden="true">&rarr;</span></span>
+            </div>
           </a>
 
-          <a class="hc-app-card hc-reveal" href="/shop.html#hexblend" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"swcnt_graphene_hybrid"}'>
-            <div class="hc-3d hc-app-card-scene" data-hc-3d="hybrid"></div>
-            <h3>Nanotube + Graphene</h3>
-            <p>Tubes bridge the sheets, so charge and heat cross the gaps.</p>
-            <span class="hc-card-go">See products <span aria-hidden="true">&rarr;</span></span>
-          </a>
+          <div class="hc-work-panel hc-work-panel--a hc-reveal">
+            <div class="hc-work-media" data-hc-3d="shield"></div>
+            <div class="hc-work-top"><span class="hc-work-num" aria-hidden="true">05</span><span class="hc-work-family">HexShield &middot; In development</span></div>
+            <div class="hc-work-body">
+              <h3>EMI shielding</h3>
+              <p>Sprayable coatings that absorb interference instead of reflecting it.</p>
+              <span class="hc-work-links">
+                <a class="hc-work-go" href="/shop.html#hexshield">HexShield dispersions <span aria-hidden="true">&rarr;</span></a>
+                <a class="hc-work-go" href="/shop.html#hextim">Thin films <span aria-hidden="true">&rarr;</span></a>
+              </span>
+            </div>
+          </div>
 
-          <div class="hc-app-card hc-app-card--two hc-reveal">
-            <div class="hc-3d hc-app-card-scene" data-hc-3d="shield"></div>
-            <span class="hc-tag">In development</span>
-            <h3>EMI Shielding</h3>
-            <p>Sprayable coatings that absorb interference instead of reflecting it.</p>
-            <span class="hc-card-links">
-              <a class="hc-card-go hc-card-go--cover" href="/shop.html#hexshield">HexShield dispersions <span aria-hidden="true">&rarr;</span></a>
-              <a class="hc-card-go hc-card-go--over" href="/shop.html#hextim">Thin films <span aria-hidden="true">&rarr;</span></a>
-            </span>
+          <div class="hc-work-panel hc-work-panel--b hc-reveal">
+            <div class="hc-work-media" data-hc-3d="use-composite"></div>
+            <div class="hc-work-top"><span class="hc-work-num" aria-hidden="true">06</span><span class="hc-work-family">HexBlend</span></div>
+            <div class="hc-work-body">
+              <h3>ESD protection</h3>
+              <p>A trace of nanotubes lets a coating or a plastic shed static.</p>
+              <span class="hc-work-links">
+                <a class="hc-work-go" href="/shop.html#hexflow-a" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"esd_coatings"}'>Coatings <span aria-hidden="true">&rarr;</span></a>
+                <a class="hc-work-go" href="/shop.html#hexblend" data-track-event="hc_application_nav_click" data-track-params='{"source_page":"home","target_page":"esd_plastics"}'>Plastics <span aria-hidden="true">&rarr;</span></a>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -333,9 +363,9 @@
   </footer>
 
   <script src="/assets/js/hexcarb-config.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-ui.js?v=20261202e"></script>
+  <script src="/assets/js/hexcarb-ui.js?v=20261203d"></script>
   <script src="/assets/js/hexcarb-signature.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-film.js?v=20261202e"></script>
+  <script src="/assets/js/hexcarb-film.js?v=20261203a"></script>
   <script src="/assets/js/hexcarb-3d.js?v=20261202e"></script>
 </body>
 </html>
