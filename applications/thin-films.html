@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261203d" />
-  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213e" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213f" />
   <link rel="stylesheet" href="/assets/css/hexcarb-signature.css?v=20261202e" />
 
 </head>
@@ -71,107 +71,104 @@
     </nav>
   </header>
 
-  <main id="main-content">
-    <section class="hc-page-hero">
-      <div class="container hc-reveal">
-        <span class="hc-kicker">Application</span>
-        <h1 style="margin-top:0.8rem;">Thin films</h1>
-        <p>A web of nanotubes so sparse you can see through it, and connected enough to carry current.</p>
-      </div>
-    </section>
-
-    <section class="hc-section hc-app-film">
+  <main id="main-content" class="hc-ap">
+    <section class="hc-ap-stage" data-hc-film-steps>
       <div class="container">
-        <div class="hc-app-film-window">
+        <div class="hc-ap-crumb"><a href="/index.html#applications">Applications</a><span aria-hidden="true">/</span><span>03</span></div>
+        <div class="hc-ap-hero-grid">
+          <h1>Thin films</h1>
+          <div class="hc-ap-hero-side">
+            <p class="hc-ap-lead">A web of nanotubes so sparse you can see through it, and connected enough to carry current.</p>
+            <dl class="hc-ap-facts">
+              <div><dt>Family</dt><dd>HexInk</dd></div>
+              <div><dt>Form</dt><dd>Ink, coating</dd></div>
+              <div><dt>Stage</dt><dd>Evaluation samples</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="hc-ap-window">
           <div class="hc-3d" data-hc-3d="use-film"></div>
         </div>
-        <ol class="hc-app-watch" aria-label="What the film shows">
-          <li><strong>One nanotube</strong>The film opens on a single nanotube lying on a surface.</li>
-          <li><strong>A sparse web</strong>Pull back and it crosses other tubes, which cross others: a web with mostly open space between the threads.</li>
-          <li><strong>Current finds a way</strong>The glow shows current spreading through the web from one point, following whichever tubes touch.</li>
-          <li><strong>The sheet</strong>Further out, the web is invisible. What is left is a clear, flexible sheet that conducts.</li>
+        <ol class="hc-ap-steps">
+          <li data-at="0"><span>01</span><strong>One nanotube</strong><p>The film opens on a single nanotube lying on a surface.</p></li>
+          <li data-at="2.9"><span>02</span><strong>A sparse web</strong><p>Pull back and it crosses other tubes, which cross others: a web with mostly open space between the threads.</p></li>
+          <li data-at="4.2"><span>03</span><strong>Current finds a way</strong><p>The glow shows current spreading through the web from one point, following whichever tubes touch.</p></li>
+          <li data-at="7.5"><span>04</span><strong>The sheet</strong><p>Further out, the web is invisible. What is left is a clear, flexible sheet that conducts.</p></li>
         </ol>
-        <p class="hc-app-note">The film runs from a single nanotube out to the finished part. Thicknesses are not to scale.</p>
       </div>
     </section>
 
-    <section class="hc-section hc-soft-bg">
-      <div class="container hc-grid hc-grid-2">
-        <article class="hc-card hc-reveal">
-          <h2>The problem</h2>
-          <p style="margin-top:0.7rem;">Many products need a surface that conducts electricity but must stay thin, light, flexible or see-through. Metal layers crack when bent and block light. Conductive oxides are brittle. A layer of ordinary carbon has to be thick and black before it conducts.</p>
-        </article>
-        <article class="hc-card hc-reveal">
-          <h2>What nanotubes do</h2>
-          <p style="margin-top:0.7rem;">Because nanotubes are so long and thin, they connect into a continuous web at a very low coverage. Light passes through the gaps; current runs along the threads. The web bends with the surface it is on, because each thread is flexible. Add more tubes and the film conducts better and lets less light through: that balance is set for each use.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="hc-section">
-      <div class="container hc-grid hc-grid-2">
-        <div class="hc-app-prose hc-reveal">
-          <span class="hc-kicker">The step underneath</span>
-          <h2>Why it has to start as a dispersion</h2>
-          <p>A film is coated or printed from a liquid. Only separated tubes give an even web: a bundle uses up many tubes in one spot and leaves a gap beside it, and it shows as a dark speck. The liquid also has to suit the coating method and wet the surface, which is formulation work.</p>
-        </div>
-        <article class="hc-card hc-reveal">
-          <h3>Where it is used</h3>
-          <ul style="margin-top:0.8rem;">
-            <li>Transparent and flexible electrodes for sensors and displays.</li>
-            <li>Thin heaters, including clear ones on glass or plastic.</li>
-            <li>Antistatic layers on films and packaging.</li>
-            <li>Printed conductive tracks on flexible substrates.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="hc-section hc-soft-bg">
+    <section class="hc-ap-story">
       <div class="container">
-        <div class="hc-reveal" style="max-width:760px; margin-bottom:1rem;">
-          <h2 style="margin-top:0.75rem;">What we supply</h2>
-          <p style="margin-top:0.6rem;">Samples for evaluation, formulated to your process.</p>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>01</span><h2>The problem</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">Many products need a surface that conducts electricity but must stay thin, light, flexible or see-through.</p>
+            <p>Metal layers crack when bent and block light. Conductive oxides are brittle. A layer of ordinary carbon has to be thick and black before it conducts.</p>
+          </div>
+        </article>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>02</span><h2>What nanotubes do</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">Because nanotubes are so long and thin, they connect into a continuous web at a very low coverage.</p>
+            <p>Light passes through the gaps; current runs along the threads. The web bends with the surface it is on, because each thread is flexible. Add more tubes and the film conducts better and lets less light through: that balance is set for each use.</p>
+          </div>
+        </article>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>03</span><h2>Why it starts as a dispersion</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">A film is coated or printed from a liquid.</p>
+            <p>Only separated tubes give an even web: a bundle uses up many tubes in one spot and leaves a gap beside it, and it shows as a dark speck. The liquid also has to suit the coating method and wet the surface, which is formulation work.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="hc-ap-quote">
+      <div class="container">
+        <p class="hc-reveal">Light passes through the gaps.<br /><em>Current runs along the threads.</em></p>
+      </div>
+    </section>
+
+    <section class="hc-ap-list">
+      <div class="container hc-ap-two">
+        <div class="hc-reveal">
+          <span class="hc-kicker">Where it is used</span>
+          <ul class="hc-ap-rules">
+            <li><strong>Transparent and flexible electrodes for sensors and displays</strong></li>
+            <li><strong>Thin heaters</strong><span>Including clear ones on glass or plastic.</span></li>
+            <li><strong>Antistatic layers on films and packaging</strong></li>
+            <li><strong>Printed conductive tracks on flexible substrates</strong></li>
+          </ul>
         </div>
-        <div class="hc-grid hc-grid-3">
-          <article class="hc-card hc-reveal">
-            <h3>Conductive inks and coatings</h3>
-            <p>Nanotube inks for coating and printing, as evaluation samples.</p>
-            <div class="hc-btn-row" style="margin-top:1rem;">
-              <a class="hc-btn hc-btn-ghost" href="/shop.html#hexink" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"thin_films","cta_type":"open_shop"}'>Open in Products</a>
-            </div>
-          </article>
-          <article class="hc-card hc-reveal">
-            <h3>HexFlow A</h3>
-            <p>Water-based nanotube dispersions to formulate into your own coating.</p>
-            <div class="hc-btn-row" style="margin-top:1rem;">
-              <a class="hc-btn hc-btn-ghost" href="/shop.html#hexflow-a" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"thin_films","cta_type":"open_shop"}'>Open in Products</a>
-            </div>
-          </article>
+        <div class="hc-reveal">
+          <span class="hc-kicker">What we supply</span>
+          <ul class="hc-ap-rules hc-ap-rules--go">
+            <li><a href="/shop.html#hexink"><strong>Conductive inks and coatings</strong><span>Nanotube inks for coating and printing, as evaluation samples.</span><i aria-hidden="true">&rarr;</i></a></li>
+            <li><a href="/shop.html#hexflow-a"><strong>HexFlow A</strong><span>Water-based nanotube dispersions to formulate into your own coating.</span><i aria-hidden="true">&rarr;</i></a></li>
+          </ul>
+          <p class="hc-ap-small">Samples for evaluation, formulated to your process.</p>
         </div>
       </div>
     </section>
 
-    <section class="hc-section">
-      <div class="container hc-grid hc-grid-2">
-        <div class="hc-card hc-reveal">
-          <h3>What to tell us</h3>
-          <ul style="margin-top:0.8rem;">
-            <li>The surface to be coated and how: spray, slot-die, bar, screen or inkjet.</li>
-            <li>The conductivity you need, and whether the film must be clear.</li>
-            <li>Drying temperature the substrate can take.</li>
-          </ul>
-        </div>
-
-        <aside class="hc-quote-panel hc-reveal">
-          <h3>Request a thin-film sample</h3>
-          <p style="margin-top:0.6rem;">Tell us the application. We reply with a starting formulation and a sample plan.</p>
-          <div class="hc-btn-row" style="margin-top:1rem;">
-            <a class="hc-btn hc-btn-accent" href="/quote.html?source_page=applications_thin_films&source_section=request_quote&application_slug=thin_films&product_family=HexInk" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"thin_films","cta_type":"request_quote"}'>Request a Sample</a>
-            <a class="hc-btn hc-btn-ghost" href="/index.html#applications">All applications</a>
-            <a class="hc-btn hc-btn-ghost" href="/applications/thermal-interface-materials.html">Next: Thermal interface materials <span aria-hidden="true">&rarr;</span></a>
+    <section class="hc-ap-cta">
+      <div class="container">
+        <div class="hc-ap-cta-box hc-reveal">
+          <div>
+            <h2>Start with a sample.</h2>
+            <p>Tell us three things, and we reply with a starting formulation and a sample plan.</p>
+            <ol>
+              <li>The surface to be coated and how: spray, slot-die, bar, screen or inkjet.</li>
+              <li>The conductivity you need, and whether the film must be clear.</li>
+              <li>Drying temperature the substrate can take.</li>
+            </ol>
           </div>
-        </aside>
+          <div class="hc-ap-cta-go">
+            <a class="hc-btn hc-btn-accent" href="/quote.html?source_page=applications_thin_films&source_section=request_quote&application_slug=thin_films&product_family=HexInk" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"thin_films","cta_type":"request_quote"}'>Request a Sample</a>
+            <a class="hc-ap-next" href="/applications/thermal-interface-materials.html">Next: Thermal interface materials <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -216,7 +213,7 @@
   <script src="/assets/js/hexcarb-config.js?v=20261202e"></script>
   <script src="/assets/js/hexcarb-ui.js?v=20261203d"></script>
   <script src="/assets/js/hexcarb-signature.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-film.js?v=20261213e"></script>
+  <script src="/assets/js/hexcarb-film.js?v=20261213f"></script>
   <script src="/assets/js/hexcarb-3d.js?v=20261202e"></script>
 </body>
 </html>

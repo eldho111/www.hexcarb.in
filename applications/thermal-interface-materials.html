@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261203d" />
-  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213e" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213f" />
   <link rel="stylesheet" href="/assets/css/hexcarb-signature.css?v=20261202e" />
 
 </head>
@@ -71,99 +71,102 @@
     </nav>
   </header>
 
-  <main id="main-content">
-    <section class="hc-page-hero">
-      <div class="container hc-reveal">
-        <span class="hc-kicker">Application</span>
-        <h1 style="margin-top:0.8rem;">Thermal interface materials</h1>
-        <p>Heat travels along a nanotube. Stand the tubes between a chip and its heat sink, and that is the way out.</p>
-      </div>
-    </section>
-
-    <section class="hc-section hc-app-film">
+  <main id="main-content" class="hc-ap">
+    <section class="hc-ap-stage" data-hc-film-steps>
       <div class="container">
-        <div class="hc-app-film-window">
+        <div class="hc-ap-crumb"><a href="/index.html#applications">Applications</a><span aria-hidden="true">/</span><span>04</span></div>
+        <div class="hc-ap-hero-grid">
+          <h1>Thermal<br />interface<br />materials</h1>
+          <div class="hc-ap-hero-side">
+            <p class="hc-ap-lead">Heat travels along a nanotube. Stand the tubes between a chip and its heat sink, and that is the way out.</p>
+            <dl class="hc-ap-facts">
+              <div><dt>Family</dt><dd>HexTIM</dd></div>
+              <div><dt>Form</dt><dd>Sheet, pad</dd></div>
+              <div><dt>Stage</dt><dd>Evaluation samples</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="hc-ap-window">
           <div class="hc-3d" data-hc-3d="tim"></div>
         </div>
-        <ol class="hc-app-watch" aria-label="What the film shows">
-          <li><strong>A chip and a heat sink</strong>Two surfaces that look flat and touch only at their high points.</li>
-          <li><strong>The gap</strong>Between them is a thin layer, and the layer is what limits how fast heat can leave.</li>
-          <li><strong>Tubes across the gap</strong>Nanotubes run from one surface to the other, so heat travels along each tube.</li>
-          <li><strong>Heat leaves</strong>The glow moves from the chip into the heat sink through the layer.</li>
+        <ol class="hc-ap-steps">
+          <li data-at="0"><span>01</span><strong>A chip and a heat sink</strong><p>Two surfaces that look flat and touch only at their high points.</p></li>
+          <li data-at="3"><span>02</span><strong>The gap</strong><p>Between them is a thin layer, and the layer is what limits how fast heat can leave.</p></li>
+          <li data-at="6"><span>03</span><strong>Tubes across the gap</strong><p>Nanotubes run from one surface to the other, so heat travels along each tube.</p></li>
+          <li data-at="9"><span>04</span><strong>Heat leaves</strong><p>The glow moves from the chip into the heat sink through the layer.</p></li>
         </ol>
-        <p class="hc-app-note">The film runs from a single nanotube out to the finished part. Thicknesses are not to scale.</p>
       </div>
     </section>
 
-    <section class="hc-section hc-soft-bg">
-      <div class="container hc-grid hc-grid-2">
-        <article class="hc-card hc-reveal">
-          <h2>The problem</h2>
-          <p style="margin-top:0.7rem;">No two surfaces are truly flat. Where a chip meets a heat sink, they touch at a few points and trap air everywhere else, and air is a very poor conductor of heat. The layer that fills that gap decides how hot the chip runs.</p>
-        </article>
-        <article class="hc-card hc-reveal">
-          <h2>What nanotubes do</h2>
-          <p style="margin-top:0.7rem;">A nanotube conducts heat very well along its length and far less across it. So direction matters: tubes that run from the hot surface to the cold one give heat a direct path. The layer also has to be soft enough to follow both surfaces, and to keep doing so as parts heat, cool and move.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="hc-section">
-      <div class="container hc-grid hc-grid-2">
-        <div class="hc-app-prose hc-reveal">
-          <span class="hc-kicker">The step underneath</span>
-          <h2>Why it has to start as a dispersion</h2>
-          <p>Whether the tubes end up in a pad, a sheet or a paste, they are first separated in a liquid and then placed: spread evenly through a soft matrix, or aligned in the direction the heat must go. Clumps leave some regions with no tubes and others with too many, and the heat path is only as good as its weakest stretch.</p>
-        </div>
-        <article class="hc-card hc-reveal">
-          <h3>Where it is used</h3>
-          <ul style="margin-top:0.8rem;">
-            <li>Between processors or power devices and their heat sinks.</li>
-            <li>LED modules and power electronics.</li>
-            <li>Battery packs, between cells and cooling plates.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="hc-section hc-soft-bg">
+    <section class="hc-ap-story">
       <div class="container">
-        <div class="hc-reveal" style="max-width:760px; margin-bottom:1rem;">
-          <h2 style="margin-top:0.75rem;">What we supply</h2>
-          <p style="margin-top:0.6rem;">Samples for evaluation, formulated to your process.</p>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>01</span><h2>The problem</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">No two surfaces are truly flat.</p>
+            <p>Where a chip meets a heat sink, they touch at a few points and trap air everywhere else, and air is a very poor conductor of heat. The layer that fills that gap decides how hot the chip runs.</p>
+          </div>
+        </article>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>02</span><h2>What nanotubes do</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">A nanotube conducts heat very well along its length and far less across it.</p>
+            <p>So direction matters: tubes that run from the hot surface to the cold one give heat a direct path. The layer also has to be soft enough to follow both surfaces, and to keep doing so as parts heat, cool and move.</p>
+          </div>
+        </article>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>03</span><h2>Why it starts as a dispersion</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">Whether the tubes end up in a pad, a sheet or a paste, they are first separated in a liquid and then placed:</p>
+            <p>spread evenly through a soft matrix, or aligned in the direction the heat must go. Clumps leave some regions with no tubes and others with too many, and the heat path is only as good as its weakest stretch.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="hc-ap-quote">
+      <div class="container">
+        <p class="hc-reveal">No two surfaces are truly flat.<br /><em>The layer between them decides how hot the chip runs.</em></p>
+      </div>
+    </section>
+
+    <section class="hc-ap-list">
+      <div class="container hc-ap-two">
+        <div class="hc-reveal">
+          <span class="hc-kicker">Where it is used</span>
+          <ul class="hc-ap-rules">
+            <li><strong>Between processors or power devices and their heat sinks</strong></li>
+            <li><strong>LED modules and power electronics</strong></li>
+            <li><strong>Battery packs</strong><span>Between cells and cooling plates.</span></li>
+          </ul>
         </div>
-        <div class="hc-grid hc-grid-3">
-          <article class="hc-card hc-reveal">
-            <h3>HexTIM</h3>
-            <p>Thermal interface sheets and pads, as evaluation samples.</p>
-            <div class="hc-btn-row" style="margin-top:1rem;">
-              <a class="hc-btn hc-btn-ghost" href="/shop.html#hextim" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"thermal_interface_materials","cta_type":"open_shop"}'>Open in Products</a>
-            </div>
-          </article>
+        <div class="hc-reveal">
+          <span class="hc-kicker">What we supply</span>
+          <ul class="hc-ap-rules hc-ap-rules--go">
+            <li><a href="/shop.html#hextim"><strong>HexTIM</strong><span>Thermal interface sheets and pads, as evaluation samples.</span><i aria-hidden="true">&rarr;</i></a></li>
+          </ul>
+          <p class="hc-ap-small">Samples for evaluation, formulated to your process.</p>
         </div>
       </div>
     </section>
 
-    <section class="hc-section">
-      <div class="container hc-grid hc-grid-2">
-        <div class="hc-card hc-reveal">
-          <h3>What to tell us</h3>
-          <ul style="margin-top:0.8rem;">
-            <li>The two surfaces, their size and the gap between them.</li>
-            <li>Operating temperature and clamping pressure.</li>
-            <li>Whether the layer must also insulate electrically.</li>
-          </ul>
-        </div>
-
-        <aside class="hc-quote-panel hc-reveal">
-          <h3>Request a thermal sample</h3>
-          <p style="margin-top:0.6rem;">Tell us the application. We reply with a starting formulation and a sample plan.</p>
-          <div class="hc-btn-row" style="margin-top:1rem;">
-            <a class="hc-btn hc-btn-accent" href="/quote.html?source_page=applications_thermal_interface_materials&source_section=request_quote&application_slug=thermal_interface_materials&product_family=HexTIM" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"thermal_interface_materials","cta_type":"request_quote"}'>Request a Sample</a>
-            <a class="hc-btn hc-btn-ghost" href="/index.html#applications">All applications</a>
-            <a class="hc-btn hc-btn-ghost" href="/applications/emi-shielding.html">Next: EMI shielding <span aria-hidden="true">&rarr;</span></a>
+    <section class="hc-ap-cta">
+      <div class="container">
+        <div class="hc-ap-cta-box hc-reveal">
+          <div>
+            <h2>Start with a sample.</h2>
+            <p>Tell us three things, and we reply with a starting formulation and a sample plan.</p>
+            <ol>
+              <li>The two surfaces, their size and the gap between them.</li>
+              <li>Operating temperature and clamping pressure.</li>
+              <li>Whether the layer must also insulate electrically.</li>
+            </ol>
           </div>
-        </aside>
+          <div class="hc-ap-cta-go">
+            <a class="hc-btn hc-btn-accent" href="/quote.html?source_page=applications_thermal_interface_materials&source_section=request_quote&application_slug=thermal_interface_materials&product_family=HexTIM" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"thermal_interface_materials","cta_type":"request_quote"}'>Request a Sample</a>
+            <a class="hc-ap-next" href="/applications/emi-shielding.html">Next: EMI shielding <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -208,7 +211,7 @@
   <script src="/assets/js/hexcarb-config.js?v=20261202e"></script>
   <script src="/assets/js/hexcarb-ui.js?v=20261203d"></script>
   <script src="/assets/js/hexcarb-signature.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-film.js?v=20261213e"></script>
+  <script src="/assets/js/hexcarb-film.js?v=20261213f"></script>
   <script src="/assets/js/hexcarb-3d.js?v=20261202e"></script>
 </body>
 </html>

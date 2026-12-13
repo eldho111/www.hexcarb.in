@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261203d" />
-  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213e" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213f" />
   <link rel="stylesheet" href="/assets/css/hexcarb-signature.css?v=20261202e" />
 
 </head>
@@ -72,7 +72,7 @@
   </header>
 
   <main id="main-content" class="hc-ap">
-    <section class="hc-ap-hero">
+    <section class="hc-ap-stage" data-hc-film-steps>
       <div class="container">
         <div class="hc-ap-crumb"><a href="/index.html#applications">Applications</a><span aria-hidden="true">/</span><span>01</span></div>
         <div class="hc-ap-hero-grid">
@@ -86,19 +86,14 @@
             </dl>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="hc-ap-stage" data-hc-film-steps>
-      <div class="container">
         <div class="hc-ap-window">
           <div class="hc-3d" data-hc-3d="use-battery"></div>
         </div>
         <ol class="hc-ap-steps">
-          <li data-at="0"><span>01</span><strong>One nanotube</strong><p>A single tube lies across one particle of active material.</p></li>
-          <li data-at="3.2"><span>02</span><strong>A web over the particles</strong><p>The same tube is one thread in a web running from particle to particle.</p></li>
-          <li data-at="5.0"><span>03</span><strong>Where they touch</strong><p>Each glowing contact is a path for electrons into or out of a particle.</p></li>
-          <li data-at="7.6"><span>04</span><strong>The electrode</strong><p>The particles are a black coating on metal foil, wound into a roll.</p></li>
+          <li data-at="0"><span>01</span><strong>One nanotube</strong><p>The film opens on a single nanotube lying across one particle of active material.</p></li>
+          <li data-at="3.2"><span>02</span><strong>A web over the particles</strong><p>Pull back and the same tube is one thread in a web that runs from particle to particle.</p></li>
+          <li data-at="5.0"><span>03</span><strong>Where they touch</strong><p>The glow marks contact: each touch is a path for electrons into or out of a particle.</p></li>
+          <li data-at="7.6"><span>04</span><strong>The electrode</strong><p>Further out, the particles are a black coating on metal foil, wound into a roll.</p></li>
         </ol>
       </div>
     </section>
@@ -108,22 +103,22 @@
         <article class="hc-ap-row hc-reveal">
           <div class="hc-ap-row-head"><span>01</span><h2>The problem</h2></div>
           <div class="hc-ap-row-body">
-            <p class="hc-ap-big">An electrode is a packed bed of powder, and the particles that store the energy are poor conductors.</p>
-            <p>Every one of them needs an electrical path to the metal foil behind it. A particle with no path is dead weight: it is in the cell, but it stores nothing.</p>
+            <p class="hc-ap-big">An electrode is a packed bed of powder.</p>
+            <p>The particles that store the energy are poor conductors, so every one of them needs an electrical path to the metal foil behind it. A particle with no path is dead weight: it is in the cell, but it stores nothing.</p>
           </div>
         </article>
         <article class="hc-ap-row hc-reveal">
           <div class="hc-ap-row-head"><span>02</span><h2>What nanotubes do</h2></div>
           <div class="hc-ap-row-body">
-            <p class="hc-ap-big">A nanotube is thousands of times longer than it is wide. A small amount is enough to form one continuous web through the whole coating.</p>
-            <p>Because the threads are long and flexible, they stay in contact while the particles swell and shrink with every charge and discharge.</p>
+            <p class="hc-ap-big">A nanotube is thousands of times longer than it is wide.</p>
+            <p>A small amount of them, properly separated, is enough to form a continuous web through the whole coating. Because the threads are long and flexible, they stay in contact while the particles swell and shrink with each charge and discharge.</p>
           </div>
         </article>
         <article class="hc-ap-row hc-reveal">
           <div class="hc-ap-row-head"><span>03</span><h2>Why it starts as a dispersion</h2></div>
           <div class="hc-ap-row-body">
-            <p class="hc-ap-big">Nanotubes come as tangled bundles. The web in the film exists only if they are separated first.</p>
-            <p>They must then stay apart while they are mixed into the electrode slurry. That step is our work.</p>
+            <p class="hc-ap-big">Nanotubes come as tangled bundles.</p>
+            <p>A bundle touches a few particles; the same tubes, separated, touch thousands. The web in the film only exists if the tubes are debundled first and stay apart while they are mixed into the electrode slurry. That step is our work.</p>
           </div>
         </article>
       </div>
@@ -140,17 +135,18 @@
         <div class="hc-reveal">
           <span class="hc-kicker">Where it is used</span>
           <ul class="hc-ap-rules">
-            <li><strong>Lithium-ion cathodes and anodes</strong><span>The web replaces part of the carbon black.</span></li>
+            <li><strong>Lithium-ion cathodes and anodes</strong><span>Where the web replaces part of the carbon black.</span></li>
             <li><strong>Silicon-containing anodes</strong><span>Where particles change size a great deal in use.</span></li>
-            <li><strong>Lead-acid plates</strong><span>The network runs through the active paste.</span></li>
+            <li><strong>Lead-acid plates</strong><span>Where the network runs through the active paste.</span></li>
           </ul>
         </div>
         <div class="hc-reveal">
           <span class="hc-kicker">What we supply</span>
           <ul class="hc-ap-rules hc-ap-rules--go">
-            <li><a href="/shop.html#hexflow-s"><strong>HexFlow S</strong><span>Dispersions for lithium-ion electrode slurries.</span><i aria-hidden="true">&rarr;</i></a></li>
-            <li><a href="/shop.html#hexflow-a"><strong>HexFlow A</strong><span>Water-based dispersions, including for lead-acid paste.</span><i aria-hidden="true">&rarr;</i></a></li>
+            <li><a href="/shop.html#hexflow-s"><strong>HexFlow S</strong><span>Nanotube dispersions for lithium-ion electrode slurries.</span><i aria-hidden="true">&rarr;</i></a></li>
+            <li><a href="/shop.html#hexflow-a"><strong>HexFlow A</strong><span>Water-based nanotube dispersions, including for lead-acid paste.</span><i aria-hidden="true">&rarr;</i></a></li>
           </ul>
+          <p class="hc-ap-small">Samples for evaluation, formulated to your process.</p>
         </div>
       </div>
     </section>
@@ -162,9 +158,9 @@
             <h2>Start with a sample.</h2>
             <p>Tell us three things, and we reply with a starting formulation and a sample plan.</p>
             <ol>
-              <li>The active material, and whether it is cathode or anode.</li>
-              <li>Your solvent and binder.</li>
-              <li>The solids content and viscosity your coating line needs.</li>
+              <li>Chemistry: the active material, and whether it is cathode or anode.</li>
+              <li>Your solvent and binder, so the dispersion is compatible with your slurry.</li>
+              <li>The solids content and viscosity window your coating line needs.</li>
             </ol>
           </div>
           <div class="hc-ap-cta-go">
@@ -216,7 +212,7 @@
   <script src="/assets/js/hexcarb-config.js?v=20261202e"></script>
   <script src="/assets/js/hexcarb-ui.js?v=20261203d"></script>
   <script src="/assets/js/hexcarb-signature.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-film.js?v=20261213e"></script>
+  <script src="/assets/js/hexcarb-film.js?v=20261213f"></script>
   <script src="/assets/js/hexcarb-3d.js?v=20261202e"></script>
 </body>
 </html>

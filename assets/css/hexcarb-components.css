@@ -6098,3 +6098,67 @@ h2 > .hc-tag {
   .hc-ap-steps { grid-template-columns: 1fr; }
   .hc-ap-facts { grid-template-columns: 1fr 1fr; gap: 1rem 1.6rem; }
 }
+
+
+/* the page opens on the dark stage: headline, then the film */
+.hc-ap-stage {
+  padding-top: clamp(2.4rem, 5vw, 4.5rem);
+}
+
+.hc-ap-stage h1 {
+  color: #fff;
+  font-size: clamp(3rem, 8.2vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.hc-ap-stage .hc-ap-lead { color: rgba(255, 255, 255, 0.86); }
+.hc-ap-stage .hc-ap-facts { border-top-color: rgba(255, 255, 255, 0.3); }
+.hc-ap-stage .hc-ap-hero-grid { margin-bottom: clamp(2.2rem, 5vw, 4.5rem); }
+
+.hc-ap-window,
+.hc-ap-steps {
+  max-width: none;
+}
+
+.hc-ap-window {
+  border-radius: 4px;
+}
+
+.hc-ap-small {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  opacity: 0.62;
+}
+
+/* home panels: four seconds through three pictures of the film, then back */
+.hc-loop--drift img {
+  animation: hcDrift 4s ease-in-out infinite alternate;
+}
+
+.hc-loop--drift img.hc-drift-next { animation-name: hcDriftNext; }
+.hc-loop--drift img.hc-drift-last { animation-name: hcDriftLast; }
+
+@keyframes hcDrift {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+@keyframes hcDriftNext {
+  0%, 12% { opacity: 0; transform: scale(1); }
+  48%, 100% { opacity: 1; }
+  100% { transform: scale(1.07); }
+}
+
+@keyframes hcDriftLast {
+  0%, 52% { opacity: 0; transform: scale(1); }
+  90%, 100% { opacity: 1; }
+  100% { transform: scale(1.07); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-loop--drift img { animation: none; }
+  .hc-loop--drift img.hc-drift-next,
+  .hc-loop--drift img.hc-drift-last { opacity: 0; }
+}

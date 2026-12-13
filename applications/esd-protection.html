@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261203d" />
-  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213e" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213f" />
   <link rel="stylesheet" href="/assets/css/hexcarb-signature.css?v=20261202e" />
 
 </head>
@@ -71,107 +71,104 @@
     </nav>
   </header>
 
-  <main id="main-content">
-    <section class="hc-page-hero">
-      <div class="container hc-reveal">
-        <span class="hc-kicker">Application</span>
-        <h1 style="margin-top:0.8rem;">ESD protection</h1>
-        <p>A trace of nanotubes gives static a way out, before it builds into a spark.</p>
-      </div>
-    </section>
-
-    <section class="hc-section hc-app-film">
+  <main id="main-content" class="hc-ap">
+    <section class="hc-ap-stage" data-hc-film-steps>
       <div class="container">
-        <div class="hc-app-film-window">
+        <div class="hc-ap-crumb"><a href="/index.html#applications">Applications</a><span aria-hidden="true">/</span><span>06</span></div>
+        <div class="hc-ap-hero-grid">
+          <h1>ESD<br />protection</h1>
+          <div class="hc-ap-hero-side">
+            <p class="hc-ap-lead">A trace of nanotubes gives static a way out, before it builds into a spark.</p>
+            <dl class="hc-ap-facts">
+              <div><dt>Family</dt><dd>HexBlend</dd></div>
+              <div><dt>Form</dt><dd>Concentrate, dispersion</dd></div>
+              <div><dt>Stage</dt><dd>Evaluation samples</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="hc-ap-window">
           <div class="hc-3d" data-hc-3d="use-composite"></div>
         </div>
-        <ol class="hc-app-watch" aria-label="What the film shows">
-          <li><strong>One nanotube</strong>The film opens on a single nanotube inside a plastic.</li>
-          <li><strong>Tube touches tube</strong>Pull back and it touches a neighbour, which touches another: a chain through the material.</li>
-          <li><strong>Charge drains</strong>The glow is charge travelling along that chain to the edge of the part, and away.</li>
-          <li><strong>The tray</strong>Further out, the part is a black component tray. A scrap of lint lands on it and does not cling.</li>
+        <ol class="hc-ap-steps">
+          <li data-at="0"><span>01</span><strong>One nanotube</strong><p>The film opens on a single nanotube inside a plastic.</p></li>
+          <li data-at="2.5"><span>02</span><strong>Tube touches tube</strong><p>Pull back and it touches a neighbour, which touches another: a chain through the material.</p></li>
+          <li data-at="5.0"><span>03</span><strong>Charge drains</strong><p>The glow is charge travelling along that chain to the edge of the part, and away.</p></li>
+          <li data-at="7.1"><span>04</span><strong>The tray</strong><p>Further out, the part is a black component tray. A scrap of lint lands on it and does not cling.</p></li>
         </ol>
-        <p class="hc-app-note">The film runs from a single nanotube out to the finished part. Thicknesses are not to scale.</p>
       </div>
     </section>
 
-    <section class="hc-section hc-soft-bg">
-      <div class="container hc-grid hc-grid-2">
-        <article class="hc-card hc-reveal">
-          <h2>The problem</h2>
-          <p style="margin-top:0.7rem;">Plastics and most coatings are insulators. Rub them, slide parts across them or pour powder over them, and charge builds up with nowhere to go. It ends as a spark that can destroy a chip or ignite a vapour, or as a surface that pulls in dust.</p>
-        </article>
-        <article class="hc-card hc-reveal">
-          <h2>What nanotubes do</h2>
-          <p style="margin-top:0.7rem;">Mix in enough conductive filler and the particles touch, giving charge a path to earth. With round particles such as carbon black, that takes a large share of the material, which makes the plastic stiff and brittle and lets it shed black dust. Nanotubes are long threads, so they link up at a small fraction of that amount. The plastic stays much closer to what it was, and charge leaks away steadily instead of all at once.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="hc-section">
-      <div class="container hc-grid hc-grid-2">
-        <div class="hc-app-prose hc-reveal">
-          <span class="hc-kicker">The step underneath</span>
-          <h2>Why it has to start as a dispersion</h2>
-          <p>The chain in the film exists only if the tubes are spread evenly. Clumps leave parts of the material with no path at all, and those patches still hold charge. So the tubes are first debundled into a liquid or a concentrate that can be mixed into a resin or let down into a coating.</p>
-        </div>
-        <article class="hc-card hc-reveal">
-          <h3>Where it is used</h3>
-          <ul style="margin-top:0.8rem;">
-            <li>Trays, boxes and reels that carry electronic components.</li>
-            <li>Antistatic floor and wall coatings.</li>
-            <li>Housings and parts that handle fuels, solvents or fine powders.</li>
-            <li>Packaging films that must not attract dust.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="hc-section hc-soft-bg">
+    <section class="hc-ap-story">
       <div class="container">
-        <div class="hc-reveal" style="max-width:760px; margin-bottom:1rem;">
-          <h2 style="margin-top:0.75rem;">What we supply</h2>
-          <p style="margin-top:0.6rem;">Samples for evaluation, formulated to your process.</p>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>01</span><h2>The problem</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">Plastics and most coatings are insulators.</p>
+            <p>Rub them, slide parts across them or pour powder over them, and charge builds up with nowhere to go. It ends as a spark that can destroy a chip or ignite a vapour, or as a surface that pulls in dust.</p>
+          </div>
+        </article>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>02</span><h2>What nanotubes do</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">Mix in enough conductive filler and the particles touch, giving charge a path to earth.</p>
+            <p>With round particles such as carbon black, that takes a large share of the material, which makes the plastic stiff and brittle and lets it shed black dust. Nanotubes are long threads, so they link up at a small fraction of that amount. The plastic stays much closer to what it was, and charge leaks away steadily instead of all at once.</p>
+          </div>
+        </article>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>03</span><h2>Why it starts as a dispersion</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">The chain in the film exists only if the tubes are spread evenly.</p>
+            <p>Clumps leave parts of the material with no path at all, and those patches still hold charge. So the tubes are first debundled into a liquid or a concentrate that can be mixed into a resin or let down into a coating.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="hc-ap-quote">
+      <div class="container">
+        <p class="hc-reveal">Charge with nowhere to go ends as a spark.<br /><em>A trace of nanotubes gives it a way out.</em></p>
+      </div>
+    </section>
+
+    <section class="hc-ap-list">
+      <div class="container hc-ap-two">
+        <div class="hc-reveal">
+          <span class="hc-kicker">Where it is used</span>
+          <ul class="hc-ap-rules">
+            <li><strong>Trays</strong><span>Boxes and reels that carry electronic components.</span></li>
+            <li><strong>Antistatic floor and wall coatings</strong></li>
+            <li><strong>Housings and parts that handle fuels</strong><span>Solvents or fine powders.</span></li>
+            <li><strong>Packaging films that must not attract dust</strong></li>
+          </ul>
         </div>
-        <div class="hc-grid hc-grid-3">
-          <article class="hc-card hc-reveal">
-            <h3>HexBlend</h3>
-            <p>Nanotube concentrates for plastics and elastomers, as evaluation samples.</p>
-            <div class="hc-btn-row" style="margin-top:1rem;">
-              <a class="hc-btn hc-btn-ghost" href="/shop.html#hexblend" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"esd_protection","cta_type":"open_shop"}'>Open in Products</a>
-            </div>
-          </article>
-          <article class="hc-card hc-reveal">
-            <h3>HexFlow A</h3>
-            <p>Water-based nanotube dispersions for antistatic coatings.</p>
-            <div class="hc-btn-row" style="margin-top:1rem;">
-              <a class="hc-btn hc-btn-ghost" href="/shop.html#hexflow-a" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"esd_protection","cta_type":"open_shop"}'>Open in Products</a>
-            </div>
-          </article>
+        <div class="hc-reveal">
+          <span class="hc-kicker">What we supply</span>
+          <ul class="hc-ap-rules hc-ap-rules--go">
+            <li><a href="/shop.html#hexblend"><strong>HexBlend</strong><span>Nanotube concentrates for plastics and elastomers, as evaluation samples.</span><i aria-hidden="true">&rarr;</i></a></li>
+            <li><a href="/shop.html#hexflow-a"><strong>HexFlow A</strong><span>Water-based nanotube dispersions for antistatic coatings.</span><i aria-hidden="true">&rarr;</i></a></li>
+          </ul>
+          <p class="hc-ap-small">Samples for evaluation, formulated to your process.</p>
         </div>
       </div>
     </section>
 
-    <section class="hc-section">
-      <div class="container hc-grid hc-grid-2">
-        <div class="hc-card hc-reveal">
-          <h3>What to tell us</h3>
-          <ul style="margin-top:0.8rem;">
-            <li>The plastic or coating system, and how it is processed.</li>
-            <li>The resistance range you need at the surface.</li>
-            <li>Colour, cleanliness or mechanical limits the part must keep.</li>
-          </ul>
-        </div>
-
-        <aside class="hc-quote-panel hc-reveal">
-          <h3>Request an ESD sample</h3>
-          <p style="margin-top:0.6rem;">Tell us the application. We reply with a starting formulation and a sample plan.</p>
-          <div class="hc-btn-row" style="margin-top:1rem;">
-            <a class="hc-btn hc-btn-accent" href="/quote.html?source_page=applications_esd_protection&source_section=request_quote&application_slug=esd_protection&product_family=HexBlend" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"esd_protection","cta_type":"request_quote"}'>Request a Sample</a>
-            <a class="hc-btn hc-btn-ghost" href="/index.html#applications">All applications</a>
-            <a class="hc-btn hc-btn-ghost" href="/applications/battery.html">Next: Battery electrodes <span aria-hidden="true">&rarr;</span></a>
+    <section class="hc-ap-cta">
+      <div class="container">
+        <div class="hc-ap-cta-box hc-reveal">
+          <div>
+            <h2>Start with a sample.</h2>
+            <p>Tell us three things, and we reply with a starting formulation and a sample plan.</p>
+            <ol>
+              <li>The plastic or coating system, and how it is processed.</li>
+              <li>The resistance range you need at the surface.</li>
+              <li>Colour, cleanliness or mechanical limits the part must keep.</li>
+            </ol>
           </div>
-        </aside>
+          <div class="hc-ap-cta-go">
+            <a class="hc-btn hc-btn-accent" href="/quote.html?source_page=applications_esd_protection&source_section=request_quote&application_slug=esd_protection&product_family=HexBlend" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"esd_protection","cta_type":"request_quote"}'>Request a Sample</a>
+            <a class="hc-ap-next" href="/applications/battery.html">Next: Battery electrodes <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -216,7 +213,7 @@
   <script src="/assets/js/hexcarb-config.js?v=20261202e"></script>
   <script src="/assets/js/hexcarb-ui.js?v=20261203d"></script>
   <script src="/assets/js/hexcarb-signature.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-film.js?v=20261213e"></script>
+  <script src="/assets/js/hexcarb-film.js?v=20261213f"></script>
   <script src="/assets/js/hexcarb-3d.js?v=20261202e"></script>
 </body>
 </html>

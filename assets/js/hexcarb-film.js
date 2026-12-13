@@ -10,7 +10,7 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261213e";
+  var STAMP = "?v=20261213f";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
@@ -187,7 +187,7 @@
   /* A home panel does not play its film: it drifts slowly from one picture of the film into the next and back,
      which is smooth at any speed. The film itself plays on the application's own page. */
   function clip(el, kind) {
-    var names = kind === "tim" ? [""] : ["_still", "_still2"];
+    var names = kind === "tim" ? [""] : ["_still", "_still2", "_still3"];
     el.classList.add("hc-loop--drift");
     names.forEach(function (n, k) {
       var img = document.createElement("img");
@@ -195,7 +195,7 @@
       img.decoding = "async";
       img.loading = "lazy";
       img.src = BASE + kind + n + ".jpg" + STAMP;
-      if (k) img.className = "hc-drift-next";
+      if (k) img.className = k === 1 ? "hc-drift-next" : "hc-drift-last";
       el.appendChild(img);
     });
     if (!el.closest("a")) {
