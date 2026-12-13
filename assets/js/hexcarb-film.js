@@ -10,7 +10,7 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261213g";
+  var STAMP = "?v=20261213h";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
@@ -184,12 +184,12 @@
     watch.observe(el);
   }
 
-  /* A home panel shows two seconds of its film at half speed, so four seconds on screen. The film has few
+  /* A home panel shows four seconds of its film at half speed, so eight seconds on screen. The film has few
      frames a second, which would stutter when slowed, so each new frame is laid over the last ones a little at a
      time on a canvas: one frame melts into the next and the movement reads as continuous. Where the film cannot
      play (a phone saving battery), the panel keeps its still picture. */
-  var CLIPS = { "use-battery": 4.58, fibre: 6.67, "use-film": 4.58, tim: 0.5, shield: 8.6, "use-composite": 7.5 };
-  var CLIP = 2.0, RATE = 0.5;
+  var CLIPS = { "use-battery": 4.58, fibre: 6.67, "use-film": 4.58, tim: 0.5, shield: 6.67, "use-composite": 6.67 };
+  var CLIP = 4.0, RATE = 0.5;
   function clip(el, kind) {
     var from = CLIPS[kind];
     var img = document.createElement("img");
