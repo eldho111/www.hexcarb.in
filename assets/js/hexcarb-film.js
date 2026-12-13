@@ -10,7 +10,7 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261213a";
+  var STAMP = "?v=20261213b";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
@@ -24,21 +24,46 @@
   function video(src, loop, full) {
     var v = document.createElement("video");
     v.muted = true;
+    v.defaultMuted = true;
     v.loop = !!loop;
     v.playsInline = true;
     v.setAttribute("muted", "");
     v.setAttribute("playsinline", "");
     v.setAttribute("aria-hidden", "true");
+    v.setAttribute("disableremoteplayback", "");
+    v.setAttribute("webkit-playsinline", "");
     v.preload = "none";
     v.src = src + (PHONE && !full ? "_phone" : "") + ".mp4" + STAMP;      /* a large panel always takes the full-size film */
     return v;
   }
+
+  /* A phone saving battery or data refuses a film that starts by itself, and it stays a still picture.
+     It does allow one started by a touch, so the first touch anywhere starts whatever is on screen,
+     and coming back to the page starts it again. */
+  var seen = [];
+  function wake() {
+    if (REDUCED) return;
+    seen.forEach(function (el) {
+      if (!el.hcSeen || (el.hcHero && dark())) return;
+      Array.prototype.forEach.call(el.querySelectorAll("video"), function (v) {
+        v.muted = true;
+        if (v.preload === "none") v.preload = "auto";
+        if (v.paused) v.play().catch(function () {});
+      });
+    });
+  }
+  ["touchend", "pointerup", "click", "keydown"].forEach(function (name) {
+    document.addEventListener(name, wake, { passive: true, capture: true });
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) wake(); });
+  window.addEventListener("pageshow", wake);
 
   /* play only what is on screen */
   var watch = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       var el = e.target;
       el.hcSeen = e.isIntersecting;
+      if (seen.indexOf(el) < 0) seen.push(el);
       var vids = el.querySelectorAll("video");
       Array.prototype.forEach.call(vids, function (v) {
         if (e.isIntersecting) {
