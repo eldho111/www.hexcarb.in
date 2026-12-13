@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261203d" />
-  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213d" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261213e" />
   <link rel="stylesheet" href="/assets/css/hexcarb-signature.css?v=20261202e" />
 
 </head>
@@ -71,106 +71,107 @@
     </nav>
   </header>
 
-  <main id="main-content">
-    <section class="hc-page-hero">
-      <div class="container hc-reveal">
-        <span class="hc-kicker">Application</span>
-        <h1 style="margin-top:0.8rem;">Battery electrodes</h1>
-        <p>A battery stores energy in particles that barely conduct. Nanotubes are the wiring between them.</p>
+  <main id="main-content" class="hc-ap">
+    <section class="hc-ap-hero">
+      <div class="container">
+        <div class="hc-ap-crumb"><a href="/index.html#applications">Applications</a><span aria-hidden="true">/</span><span>01</span></div>
+        <div class="hc-ap-hero-grid">
+          <h1>Battery<br />electrodes</h1>
+          <div class="hc-ap-hero-side">
+            <p class="hc-ap-lead">A battery stores energy in particles that barely conduct. Nanotubes are the wiring between them.</p>
+            <dl class="hc-ap-facts">
+              <div><dt>Family</dt><dd>HexFlow</dd></div>
+              <div><dt>Form</dt><dd>Dispersion</dd></div>
+              <div><dt>Stage</dt><dd>Evaluation samples</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="hc-section hc-app-film">
+    <section class="hc-ap-stage" data-hc-film-steps>
       <div class="container">
-        <div class="hc-app-film-window">
+        <div class="hc-ap-window">
           <div class="hc-3d" data-hc-3d="use-battery"></div>
         </div>
-        <ol class="hc-app-watch" aria-label="What the film shows">
-          <li><strong>One nanotube</strong>The film opens on a single nanotube lying across one particle of active material.</li>
-          <li><strong>A web over the particles</strong>Pull back and the same tube is one thread in a web that runs from particle to particle.</li>
-          <li><strong>Where they touch</strong>The glow marks contact: each touch is a path for electrons into or out of a particle.</li>
-          <li><strong>The electrode</strong>Further out, the particles are a black coating on metal foil, wound into a roll.</li>
+        <ol class="hc-ap-steps">
+          <li data-at="0"><span>01</span><strong>One nanotube</strong><p>A single tube lies across one particle of active material.</p></li>
+          <li data-at="3.2"><span>02</span><strong>A web over the particles</strong><p>The same tube is one thread in a web running from particle to particle.</p></li>
+          <li data-at="5.0"><span>03</span><strong>Where they touch</strong><p>Each glowing contact is a path for electrons into or out of a particle.</p></li>
+          <li data-at="7.6"><span>04</span><strong>The electrode</strong><p>The particles are a black coating on metal foil, wound into a roll.</p></li>
         </ol>
-        <p class="hc-app-note">The film runs from a single nanotube out to the finished part. Thicknesses are not to scale.</p>
       </div>
     </section>
 
-    <section class="hc-section hc-soft-bg">
-      <div class="container hc-grid hc-grid-2">
-        <article class="hc-card hc-reveal">
-          <h2>The problem</h2>
-          <p style="margin-top:0.7rem;">An electrode is a packed bed of powder. The particles that store the energy are poor conductors, so every one of them needs an electrical path to the metal foil behind it. A particle with no path is dead weight: it is in the cell, but it stores nothing.</p>
-        </article>
-        <article class="hc-card hc-reveal">
-          <h2>What nanotubes do</h2>
-          <p style="margin-top:0.7rem;">A nanotube is thousands of times longer than it is wide. A small amount of them, properly separated, is enough to form a continuous web through the whole coating. Because the threads are long and flexible, they stay in contact while the particles swell and shrink with each charge and discharge.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="hc-section">
-      <div class="container hc-grid hc-grid-2">
-        <div class="hc-app-prose hc-reveal">
-          <span class="hc-kicker">The step underneath</span>
-          <h2>Why it has to start as a dispersion</h2>
-          <p>Nanotubes come as tangled bundles. A bundle touches a few particles; the same tubes, separated, touch thousands. The web in the film only exists if the tubes are debundled first and stay apart while they are mixed into the electrode slurry. That step is our work.</p>
-        </div>
-        <article class="hc-card hc-reveal">
-          <h3>Where it is used</h3>
-          <ul style="margin-top:0.8rem;">
-            <li>Lithium-ion cathodes and anodes, where the web replaces part of the carbon black.</li>
-            <li>Silicon-containing anodes, where particles change size a great deal in use.</li>
-            <li>Lead-acid plates, where the network runs through the active paste.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="hc-section hc-soft-bg">
+    <section class="hc-ap-story">
       <div class="container">
-        <div class="hc-reveal" style="max-width:760px; margin-bottom:1rem;">
-          <h2 style="margin-top:0.75rem;">What we supply</h2>
-          <p style="margin-top:0.6rem;">Samples for evaluation, formulated to your process.</p>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>01</span><h2>The problem</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">An electrode is a packed bed of powder, and the particles that store the energy are poor conductors.</p>
+            <p>Every one of them needs an electrical path to the metal foil behind it. A particle with no path is dead weight: it is in the cell, but it stores nothing.</p>
+          </div>
+        </article>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>02</span><h2>What nanotubes do</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">A nanotube is thousands of times longer than it is wide. A small amount is enough to form one continuous web through the whole coating.</p>
+            <p>Because the threads are long and flexible, they stay in contact while the particles swell and shrink with every charge and discharge.</p>
+          </div>
+        </article>
+        <article class="hc-ap-row hc-reveal">
+          <div class="hc-ap-row-head"><span>03</span><h2>Why it starts as a dispersion</h2></div>
+          <div class="hc-ap-row-body">
+            <p class="hc-ap-big">Nanotubes come as tangled bundles. The web in the film exists only if they are separated first.</p>
+            <p>They must then stay apart while they are mixed into the electrode slurry. That step is our work.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="hc-ap-quote">
+      <div class="container">
+        <p class="hc-reveal">A bundle touches a few particles.<br /><em>The same tubes, separated, touch thousands.</em></p>
+      </div>
+    </section>
+
+    <section class="hc-ap-list">
+      <div class="container hc-ap-two">
+        <div class="hc-reveal">
+          <span class="hc-kicker">Where it is used</span>
+          <ul class="hc-ap-rules">
+            <li><strong>Lithium-ion cathodes and anodes</strong><span>The web replaces part of the carbon black.</span></li>
+            <li><strong>Silicon-containing anodes</strong><span>Where particles change size a great deal in use.</span></li>
+            <li><strong>Lead-acid plates</strong><span>The network runs through the active paste.</span></li>
+          </ul>
         </div>
-        <div class="hc-grid hc-grid-3">
-          <article class="hc-card hc-reveal">
-            <h3>HexFlow S</h3>
-            <p>Nanotube dispersions for lithium-ion electrode slurries.</p>
-            <div class="hc-btn-row" style="margin-top:1rem;">
-              <a class="hc-btn hc-btn-ghost" href="/shop.html#hexflow-s" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"battery","cta_type":"open_shop"}'>Open in Products</a>
-            </div>
-          </article>
-          <article class="hc-card hc-reveal">
-            <h3>HexFlow A</h3>
-            <p>Water-based nanotube dispersions, including for lead-acid paste.</p>
-            <div class="hc-btn-row" style="margin-top:1rem;">
-              <a class="hc-btn hc-btn-ghost" href="/shop.html#hexflow-a" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"battery","cta_type":"open_shop"}'>Open in Products</a>
-            </div>
-          </article>
+        <div class="hc-reveal">
+          <span class="hc-kicker">What we supply</span>
+          <ul class="hc-ap-rules hc-ap-rules--go">
+            <li><a href="/shop.html#hexflow-s"><strong>HexFlow S</strong><span>Dispersions for lithium-ion electrode slurries.</span><i aria-hidden="true">&rarr;</i></a></li>
+            <li><a href="/shop.html#hexflow-a"><strong>HexFlow A</strong><span>Water-based dispersions, including for lead-acid paste.</span><i aria-hidden="true">&rarr;</i></a></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="hc-section">
-      <div class="container hc-grid hc-grid-2">
-        <div class="hc-card hc-reveal">
-          <h3>What to tell us</h3>
-          <ul style="margin-top:0.8rem;">
-            <li>Chemistry: the active material, and whether it is cathode or anode.</li>
-            <li>Your solvent and binder, so the dispersion is compatible with your slurry.</li>
-            <li>The solids content and viscosity window your coating line needs.</li>
-          </ul>
-        </div>
-
-        <aside class="hc-quote-panel hc-reveal">
-          <h3>Request a battery sample</h3>
-          <p style="margin-top:0.6rem;">Tell us the application. We reply with a starting formulation and a sample plan.</p>
-          <div class="hc-btn-row" style="margin-top:1rem;">
-            <a class="hc-btn hc-btn-accent" href="/quote.html?source_page=applications_battery&source_section=request_quote&application_slug=battery&product_family=HexFlow" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"battery","cta_type":"request_quote"}'>Request a Sample</a>
-            <a class="hc-btn hc-btn-ghost" href="/index.html#applications">All applications</a>
-            <a class="hc-btn hc-btn-ghost" href="/applications/fibers.html">Next: Fibers <span aria-hidden="true">&rarr;</span></a>
+    <section class="hc-ap-cta">
+      <div class="container">
+        <div class="hc-ap-cta-box hc-reveal">
+          <div>
+            <h2>Start with a sample.</h2>
+            <p>Tell us three things, and we reply with a starting formulation and a sample plan.</p>
+            <ol>
+              <li>The active material, and whether it is cathode or anode.</li>
+              <li>Your solvent and binder.</li>
+              <li>The solids content and viscosity your coating line needs.</li>
+            </ol>
           </div>
-        </aside>
+          <div class="hc-ap-cta-go">
+            <a class="hc-btn hc-btn-accent" href="/quote.html?source_page=applications_battery&source_section=request_quote&application_slug=battery&product_family=HexFlow" data-track-event="hc_application_cta_click" data-track-params='{"application_slug":"battery","cta_type":"request_quote"}'>Request a Sample</a>
+            <a class="hc-ap-next" href="/applications/fibers.html">Next: Fibers <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -215,7 +216,7 @@
   <script src="/assets/js/hexcarb-config.js?v=20261202e"></script>
   <script src="/assets/js/hexcarb-ui.js?v=20261203d"></script>
   <script src="/assets/js/hexcarb-signature.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-film.js?v=20261213d"></script>
+  <script src="/assets/js/hexcarb-film.js?v=20261213e"></script>
   <script src="/assets/js/hexcarb-3d.js?v=20261202e"></script>
 </body>
 </html>

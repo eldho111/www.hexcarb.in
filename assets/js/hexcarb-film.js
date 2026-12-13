@@ -10,14 +10,11 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261213d";
+  var STAMP = "?v=20261213e";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
   var LEADS = { dispersion: "#hexflow-a", debundle: "#hexflow-a", fibre: "#hexweave", tim: "#hextim", hybrid: "#hexblend", shield: "#hexshield", "use-battery": "#hexflow-s", "use-film": "#hexink", "use-composite": "#hexblend" };
-  /* on the home page each panel shows two seconds of its film, from this second on; the whole film plays on the application's own page */
-  var CLIPS = { "use-battery": 4.58, fibre: 6.67, "use-film": 4.58, tim: 0, shield: 8.6, "use-composite": 7.5 };
-  var CLIP = 2.0;
   var PAGES = { "use-battery": "battery", fibre: "fibers", "use-film": "thin-films", tim: "thermal-interface-materials", shield: "emi-shielding", "use-composite": "esd-protection" };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PHONE = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
@@ -187,39 +184,25 @@
     watch.observe(el);
   }
 
-  /* two seconds of the film, over and over. It fades to the still it started from before it jumps back,
-     so the join does not show. */
-  function clip(el, kind, v) {
-    var from = CLIPS[kind], still = BASE + kind + (kind === "tim" ? "" : "_still") + ".jpg" + STAMP;
-    v.loop = false;
-    v.poster = still;
-    el.style.backgroundImage = "url(" + still + ")";
-    el.classList.add("hc-loop--clip");
-    /* where a server cannot hand out the middle of a file the film cannot jump, so those two seconds are its first two */
-    var tries = 0;
-    function jump() {
-      if (tries > 6) { from = 0; }
-      tries++;
-      try { v.currentTime = from; } catch (e) { from = 0; }
-    }
-    v.addEventListener("loadedmetadata", jump);
-    v.addEventListener("seeked", function () { if (Math.abs(v.currentTime - from) < 0.3) tries = 0; });
-    v.addEventListener("timeupdate", function () {
-      var t = v.currentTime;
-      if (t < from - 0.3) { jump(); return; }
-      if (t >= from + CLIP - 0.35 || v.ended) el.classList.add("is-turning");
-      if (t >= from + CLIP || v.ended) {
-        jump();
-        if (v.paused && el.hcSeen) v.play().catch(function () {});
-        window.setTimeout(function () { el.classList.remove("is-turning"); }, 120);
-      }
+  /* A home panel does not play its film: it drifts slowly from one picture of the film into the next and back,
+     which is smooth at any speed. The film itself plays on the application's own page. */
+  function clip(el, kind) {
+    var names = kind === "tim" ? [""] : ["_still", "_still2"];
+    el.classList.add("hc-loop--drift");
+    names.forEach(function (n, k) {
+      var img = document.createElement("img");
+      img.alt = "";
+      img.decoding = "async";
+      img.loading = "lazy";
+      img.src = BASE + kind + n + ".jpg" + STAMP;
+      if (k) img.className = "hc-drift-next";
+      el.appendChild(img);
     });
     if (!el.closest("a")) {
       el.style.cursor = "pointer";
       el.title = "See how it works";
       el.addEventListener("click", function () { window.location.href = "/applications/" + PAGES[kind] + ".html"; });
     }
-    watch.observe(el);
   }
 
   var playing = null;
@@ -258,11 +241,11 @@
     el.removeAttribute("data-hc-3d");
     el.setAttribute("data-hc-loop", kind);
     el.classList.add("hc-loop");
+    if (el.classList.contains("hc-work-media") && PAGES[kind]) { clip(el, kind); return; }
     var v = video(BASE + kind, true, el.classList.contains("hc-work-media"));
     v.poster = BASE + kind + ".jpg" + STAMP;
     el.appendChild(v);
     /* in a grid of panels the film rests on its best picture and plays only for the panel under the mouse or finger */
-    if (el.classList.contains("hc-work-media") && CLIPS[kind] !== undefined) { clip(el, kind, v); return; }
     var host = el.closest(".hc-use");
     if (host) { rest(el, host, v); return; }
     /* a scene that is not already inside a link leads to the matching products */
@@ -272,5 +255,22 @@
       el.addEventListener("click", function () { window.location.href = "/shop.html" + (LEADS[kind] || ""); });
     }
     watch.observe(el);
+  });
+
+  /* an application page: the caption for what is on screen lights up as the film reaches it */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-hc-film-steps]"), function (box) {
+    var v = box.querySelector("video"), steps = box.querySelectorAll("[data-at]");
+    if (!v || !steps.length) return;
+    function mark() {
+      var t = v.currentTime || 0, on = 0;
+      Array.prototype.forEach.call(steps, function (li, k) { if (t >= parseFloat(li.getAttribute("data-at"))) on = k; });
+      Array.prototype.forEach.call(steps, function (li, k) { li.classList.toggle("is-on", k === on); });
+    }
+    v.addEventListener("timeupdate", mark);
+    mark();
+    Array.prototype.forEach.call(steps, function (li) {
+      li.style.cursor = "pointer";
+      li.addEventListener("click", function () { v.currentTime = parseFloat(li.getAttribute("data-at")); v.play().catch(function () {}); });
+    });
   });
 })();
