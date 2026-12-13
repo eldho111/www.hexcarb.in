@@ -10,7 +10,7 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261213h";
+  var STAMP = "?v=20261213i";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
@@ -225,7 +225,7 @@
         jump();
         if (v.paused) v.play().catch(function () {});
       } else if (v.readyState >= 2 && !v.seeking) {
-        ctx.globalAlpha = drawn ? 0.1 : 1;
+        ctx.globalAlpha = drawn ? 0.22 : 1;
         ctx.drawImage(v, 0, 0, cv.width, cv.height);
         if (!drawn) { drawn = true; cv.classList.add("is-on"); }
       }
