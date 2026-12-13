@@ -10,7 +10,7 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261213f";
+  var STAMP = "?v=20261213g";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
@@ -184,25 +184,54 @@
     watch.observe(el);
   }
 
-  /* A home panel does not play its film: it drifts slowly from one picture of the film into the next and back,
-     which is smooth at any speed. The film itself plays on the application's own page. */
+  /* A home panel shows two seconds of its film at half speed, so four seconds on screen. The film has few
+     frames a second, which would stutter when slowed, so each new frame is laid over the last ones a little at a
+     time on a canvas: one frame melts into the next and the movement reads as continuous. Where the film cannot
+     play (a phone saving battery), the panel keeps its still picture. */
+  var CLIPS = { "use-battery": 4.58, fibre: 6.67, "use-film": 4.58, tim: 0.5, shield: 8.6, "use-composite": 7.5 };
+  var CLIP = 2.0, RATE = 0.5;
   function clip(el, kind) {
-    var names = kind === "tim" ? [""] : ["_still", "_still2", "_still3"];
-    el.classList.add("hc-loop--drift");
-    names.forEach(function (n, k) {
-      var img = document.createElement("img");
-      img.alt = "";
-      img.decoding = "async";
-      img.loading = "lazy";
-      img.src = BASE + kind + n + ".jpg" + STAMP;
-      if (k) img.className = k === 1 ? "hc-drift-next" : "hc-drift-last";
-      el.appendChild(img);
-    });
+    var from = CLIPS[kind];
+    var img = document.createElement("img");
+    img.alt = "";
+    img.decoding = "async";
+    img.src = BASE + kind + (kind === "tim" ? "" : "_still") + ".jpg" + STAMP;
+    el.classList.add("hc-loop--clip");
+    el.appendChild(img);
     if (!el.closest("a")) {
       el.style.cursor = "pointer";
       el.title = "See how it works";
       el.addEventListener("click", function () { window.location.href = "/applications/" + PAGES[kind] + ".html"; });
     }
+    if (REDUCED) return;
+    var v = video(BASE + kind, false, false);
+    v.className = "hc-clip-source";
+    el.appendChild(v);
+    var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), drawn = false, tries = 0, raf = 0;
+    cv.width = 640; cv.height = 360;
+    el.appendChild(cv);
+    function jump() {
+      if (++tries > 6) from = 0;                               /* a server that cannot hand out the middle of a file */
+      try { v.currentTime = from; } catch (e) { from = 0; }
+    }
+    v.addEventListener("loadedmetadata", function () { v.playbackRate = RATE; jump(); });
+    v.addEventListener("seeked", function () { if (Math.abs(v.currentTime - from) < 0.3) tries = 0; });
+    v.addEventListener("play", function () { v.playbackRate = RATE; if (!raf) raf = window.requestAnimationFrame(paint); });
+    function paint() {
+      raf = 0;
+      if (v.paused || !el.hcSeen) return;
+      var t = v.currentTime;
+      if (t < from - 0.3 || t >= from + CLIP || v.ended) {
+        jump();
+        if (v.paused) v.play().catch(function () {});
+      } else if (v.readyState >= 2 && !v.seeking) {
+        ctx.globalAlpha = drawn ? 0.1 : 1;
+        ctx.drawImage(v, 0, 0, cv.width, cv.height);
+        if (!drawn) { drawn = true; cv.classList.add("is-on"); }
+      }
+      raf = window.requestAnimationFrame(paint);
+    }
+    watch.observe(el);
   }
 
   var playing = null;
