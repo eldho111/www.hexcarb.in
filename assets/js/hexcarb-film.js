@@ -10,11 +10,15 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261213b";
+  var STAMP = "?v=20261213d";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
   var LEADS = { dispersion: "#hexflow-a", debundle: "#hexflow-a", fibre: "#hexweave", tim: "#hextim", hybrid: "#hexblend", shield: "#hexshield", "use-battery": "#hexflow-s", "use-film": "#hexink", "use-composite": "#hexblend" };
+  /* on the home page each panel shows two seconds of its film, from this second on; the whole film plays on the application's own page */
+  var CLIPS = { "use-battery": 4.58, fibre: 6.67, "use-film": 4.58, tim: 0, shield: 8.6, "use-composite": 7.5 };
+  var CLIP = 2.0;
+  var PAGES = { "use-battery": "battery", fibre: "fibers", "use-film": "thin-films", tim: "thermal-interface-materials", shield: "emi-shielding", "use-composite": "esd-protection" };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PHONE = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
   if (!document.createElement("video").canPlayType) return;
@@ -183,6 +187,70 @@
     watch.observe(el);
   }
 
+  /* two seconds of the film, over and over. It fades to the still it started from before it jumps back,
+     so the join does not show. */
+  function clip(el, kind, v) {
+    var from = CLIPS[kind], still = BASE + kind + (kind === "tim" ? "" : "_still") + ".jpg" + STAMP;
+    v.loop = false;
+    v.poster = still;
+    el.style.backgroundImage = "url(" + still + ")";
+    el.classList.add("hc-loop--clip");
+    /* where a server cannot hand out the middle of a file the film cannot jump, so those two seconds are its first two */
+    var tries = 0;
+    function jump() {
+      if (tries > 6) { from = 0; }
+      tries++;
+      try { v.currentTime = from; } catch (e) { from = 0; }
+    }
+    v.addEventListener("loadedmetadata", jump);
+    v.addEventListener("seeked", function () { if (Math.abs(v.currentTime - from) < 0.3) tries = 0; });
+    v.addEventListener("timeupdate", function () {
+      var t = v.currentTime;
+      if (t < from - 0.3) { jump(); return; }
+      if (t >= from + CLIP - 0.35 || v.ended) el.classList.add("is-turning");
+      if (t >= from + CLIP || v.ended) {
+        jump();
+        if (v.paused && el.hcSeen) v.play().catch(function () {});
+        window.setTimeout(function () { el.classList.remove("is-turning"); }, 120);
+      }
+    });
+    if (!el.closest("a")) {
+      el.style.cursor = "pointer";
+      el.title = "See how it works";
+      el.addEventListener("click", function () { window.location.href = "/applications/" + PAGES[kind] + ".html"; });
+    }
+    watch.observe(el);
+  }
+
+  var playing = null;
+  function still(v) {
+    if (!v) return;
+    v.pause();
+    if (v.currentTime > 0) v.load();                         /* back to the picture */
+    if (playing === v) playing = null;
+  }
+  function rest(el, host, v) {
+    function go() {
+      if (REDUCED || playing === v) return;
+      still(playing);
+      playing = v;
+      v.muted = true;
+      v.play().catch(function () {});
+    }
+    host.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") go(); });
+    host.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") still(v); });
+    host.addEventListener("touchstart", go, { passive: true });
+    host.addEventListener("focusin", go);
+    host.addEventListener("focusout", function () { still(v); });
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (!e.isIntersecting) still(v); });
+    }).observe(el);
+    if (!el.closest("a") && !el.closest(".hc-use")) {
+      el.style.cursor = "pointer";
+      el.addEventListener("click", function () { window.location.href = "/shop.html" + (LEADS[el.getAttribute("data-hc-loop")] || ""); });
+    }
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll("[data-hc-3d]"), function (el) {
     var kind = el.getAttribute("data-hc-3d");
     if (kind === "journey") { hero(el); return; }
@@ -193,6 +261,10 @@
     var v = video(BASE + kind, true, el.classList.contains("hc-work-media"));
     v.poster = BASE + kind + ".jpg" + STAMP;
     el.appendChild(v);
+    /* in a grid of panels the film rests on its best picture and plays only for the panel under the mouse or finger */
+    if (el.classList.contains("hc-work-media") && CLIPS[kind] !== undefined) { clip(el, kind, v); return; }
+    var host = el.closest(".hc-use");
+    if (host) { rest(el, host, v); return; }
     /* a scene that is not already inside a link leads to the matching products */
     if (!el.closest("a") && !el.closest(".hc-use")) {
       el.style.cursor = "pointer";

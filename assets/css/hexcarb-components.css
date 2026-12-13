@@ -5618,3 +5618,115 @@ h2 > .hc-tag {
 
   .hc-work-media { min-height: 68vw; }
 }
+
+
+/* ===================================================================
+   Application pages: the whole film, then what it shows and why
+   =================================================================== */
+.hc-loop--clip {
+  background-size: cover;
+  background-position: center;
+}
+
+.hc-loop--clip video {
+  transition: opacity 0.3s ease;
+}
+
+.hc-loop--clip.is-turning video {
+  opacity: 0;
+}
+
+.hc-app-film {
+  padding-top: 0;
+}
+
+.hc-app-film-window {
+  position: relative;
+  max-width: 980px;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  box-shadow: 0 30px 70px rgba(17, 17, 17, 0.10);
+}
+
+.hc-app-film-window .hc-3d,
+.hc-app-film-window .hc-loop {
+  position: absolute;
+  inset: 0;
+}
+
+.hc-app-watch {
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  counter-reset: watch;
+}
+
+.hc-app-watch li {
+  counter-increment: watch;
+  border-top: 1px solid rgba(17, 17, 17, 0.16);
+  padding-top: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.hc-app-watch li::before {
+  content: "0" counter(watch);
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--hc-accent, #6d28d9);
+  margin-bottom: 0.35rem;
+}
+
+.hc-app-watch strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+:root[data-theme="dark"] .hc-app-watch li {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.hc-app-prose {
+  max-width: 760px;
+}
+
+.hc-app-prose h2 {
+  margin-top: 0.75rem;
+}
+
+.hc-app-prose p {
+  margin-top: 0.9rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.hc-app-note {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .hc-app-watch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .hc-app-watch {
+    grid-template-columns: 1fr;
+  }
+
+  .hc-app-film-window {
+    border-radius: 14px;
+  }
+}
