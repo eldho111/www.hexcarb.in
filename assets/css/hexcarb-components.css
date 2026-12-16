@@ -6236,3 +6236,11 @@ h2 > .hc-tag {
 .hc-footer::after { content: none; }
 
 .hc-footer .hc-footer-bottom { border-top-color: rgba(255, 255, 255, 0.14); }
+
+/* Points that fill the whole black end of the page, behind the footer as well (hexcarb-dots.js) */
+.hc-dots { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; background: #000000; }
+.hc-closing.hc-closing--dots { overflow: visible; }
+.hc-closing--dots::after { content: none; }
+.hc-closing--dots ~ * { position: relative; }
+.hc-footer.hc-footer--dots,
+:root[data-theme="dark"] .hc-footer.hc-footer--dots { background: none; z-index: 1; }
