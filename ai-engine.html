@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261203d" />
-  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261217a" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261217f" />
   <link rel="stylesheet" href="/assets/css/hexcarb-signature.css?v=20261202e" />
 
   <script type="application/ld+json">
@@ -238,16 +238,14 @@
     </section>
 
     <!-- CTA -->
-    <section class="hc-command-strip-wrap">
-      <div class="container">
-        <div class="hc-command-strip hc-reveal" data-hc-proof-state="partial" data-hc-hexdecor="tr">
-          <h2>Put the engine to work</h2>
-          <p>Open the live environment, or send us your target and constraints.</p>
-          <div class="hc-command-actions">
-            <a class="hc-btn hc-btn-accent" href="https://ai.hexcarb.in" target="_blank" rel="noopener noreferrer" data-ai-link="cta_strip" data-track-event="hc_ai_engine_click" data-track-params='{"page":"ai_engine","location":"cta_strip"}'>Open the Engine</a>
-            <a class="hc-btn hc-btn-ghost" href="/quote.html" data-source-page="ai_engine" data-source-section="cta_strip" data-intent-stage="evaluate" data-track-event="hc_quote_click" data-track-params='{"page":"ai_engine","section":"cta_strip","product_name":"general","cta_label":"request_quote"}'>Send Us a Target</a>
-          </div>
-        </div>
+    <section class="hc-closing">
+      <div class="hc-3d hc-closing-scene" data-hc-3d="dunes" data-hc-3d-surface="graphite"></div>
+      <div class="container hc-closing-inner hc-reveal">
+        <h2>Put the engine to work. <em>Or send us your target and constraints.</em></h2>
+        <div class="hc-btn-row">
+        <a class="hc-btn hc-btn-accent" href="https://ai.hexcarb.in" target="_blank" rel="noopener noreferrer" data-ai-link="cta_strip" data-track-event="hc_ai_engine_click" data-track-params='{"page":"ai_engine","location":"cta_strip"}'>Open the Engine</a>
+        <a class="hc-btn hc-btn-ghost" href="/quote.html" data-source-page="ai_engine" data-source-section="cta_strip" data-intent-stage="evaluate" data-track-event="hc_quote_click" data-track-params='{"page":"ai_engine","section":"cta_strip","product_name":"general","cta_label":"request_quote"}'>Send Us a Target</a>
+      </div>
       </div>
     </section>
   </main>
@@ -305,5 +303,6 @@
       });
     })();
   </script>
+  <script src="/assets/js/hexcarb-3d.js?v=20261202e"></script>
 </body>
 </html>

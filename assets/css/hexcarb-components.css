@@ -6188,3 +6188,51 @@ h2 > .hc-tag {
   opacity: 0;
   pointer-events: none;
 }
+
+/* Every page ends on the moving field of points. On an application page the sample box sits straight on it. */
+.hc-ap-cta.hc-closing {
+  padding: 0;
+  align-items: flex-end;
+  min-height: clamp(620px, 62vw, 820px);
+}
+
+.hc-ap-cta.hc-closing > .container { position: relative; z-index: 1; }
+.hc-ap-cta.hc-closing .hc-closing-scene { inset: 0 0 30% 0; }
+
+.hc-closing-scene {
+  -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent);
+  mask-image: linear-gradient(180deg, #000 68%, transparent);
+}
+
+.hc-ap-cta.hc-closing .hc-ap-cta-box,
+:root[data-theme="dark"] .hc-ap-cta.hc-closing .hc-ap-cta-box {
+  background: none;
+  border-radius: 0;
+  padding: clamp(9rem, 20vw, 17rem) 0 clamp(2.6rem, 5vw, 4.5rem);
+}
+
+.hc-closing .hc-btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+.hc-closing .hc-btn-ghost,
+:root[data-theme="dark"] .hc-closing .hc-btn-ghost {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.hc-closing .hc-btn-ghost:hover { border-color: #ffffff; }
+
+/* The footer carries on in the same black as the field of points above it: no line, no change of shade. */
+.hc-footer,
+:root[data-theme="dark"] .hc-footer {
+  position: relative;
+  margin-top: -2px;                  /* no hairline of page between the two blacks */
+  background: #000000;
+  border-top: 0;
+  box-shadow: none;
+}
+
+.hc-footer::before,
+.hc-footer::after { content: none; }
+
+.hc-footer .hc-footer-bottom { border-top-color: rgba(255, 255, 255, 0.14); }
