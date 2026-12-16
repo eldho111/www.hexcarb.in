@@ -10,12 +10,13 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261213j";
+  var STAMP = "?v=20261217a";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
   var LEADS = { dispersion: "#hexflow-a", debundle: "#hexflow-a", fibre: "#hexweave", tim: "#hextim", hybrid: "#hexblend", shield: "#hexshield", "use-battery": "#hexflow-s", "use-film": "#hexink", "use-composite": "#hexblend" };
   var PAGES = { "use-battery": "battery", fibre: "fibers", "use-film": "thin-films", tim: "thermal-interface-materials", shield: "emi-shielding", "use-composite": "esd-protection" };
+  var SHARP = { "use-battery": 1, shield: 1 };                /* films rendered at full HD, 24 frames a second */
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PHONE = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
   if (!document.createElement("video").canPlayType) return;
@@ -208,7 +209,9 @@
     v.className = "hc-clip-source";
     el.appendChild(v);
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d"), drawn = false, tries = 0, raf = 0;
-    cv.width = 640; cv.height = 360;
+    var big = SHARP[kind] && !PHONE;
+    cv.width = big ? 1280 : SHARP[kind] ? 854 : 640;
+    cv.height = big ? 720 : SHARP[kind] ? 480 : 360;
     el.appendChild(cv);
     function jump() {
       if (++tries > 6) from = 0;                               /* a server that cannot hand out the middle of a file */
@@ -225,7 +228,7 @@
         jump();
         if (v.paused) v.play().catch(function () {});
       } else if (v.readyState >= 2 && !v.seeking) {
-        ctx.globalAlpha = drawn ? 0.4 : 1;
+        ctx.globalAlpha = drawn ? (SHARP[kind] ? 0.6 : 0.4) : 1;
         ctx.drawImage(v, 0, 0, cv.width, cv.height);
         if (!drawn) { drawn = true; cv.classList.add("is-on"); }
       }
@@ -271,7 +274,8 @@
     el.setAttribute("data-hc-loop", kind);
     el.classList.add("hc-loop");
     if (el.classList.contains("hc-work-media") && PAGES[kind]) { clip(el, kind); return; }
-    var v = video(BASE + kind, true, el.classList.contains("hc-work-media"));
+    var page = !!el.closest(".hc-ap-window");                  /* the large window of an application page takes the full HD file */
+    var v = video(BASE + kind + (SHARP[kind] && page && !PHONE ? "_hd" : ""), true, el.classList.contains("hc-work-media"));
     v.poster = BASE + kind + ".jpg" + STAMP;
     el.appendChild(v);
     /* in a grid of panels the film rests on its best picture and plays only for the panel under the mouse or finger */
