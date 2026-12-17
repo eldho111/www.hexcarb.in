@@ -79,17 +79,9 @@
     });
   }
 
-  /* ---------- particles with weight, springs and a wind: the logo, the nine views, or one of them ---------- */
-  function sim(el, mode) {
-    var N = PHONE ? 24000 : mode === "logo" ? 62000 : 84000, C = Math.cos, I = Math.sin, foot = document.querySelector(".hc-footer"), cap = null;
-    var W = PHONE ? 1600 : 2400, H = Math.round(W * 3209 / 6004);
-    function logo(d) {
-      var on = function (x, y) { return d[(y * W + x) * 4 + 3] > 120; }, area = 0, p = [], x, y, u, v, row = 0, sp;
-      for (y = 8; y < H - 8; y += 2) for (x = 8; x < W - 8; x += 2) if (on(x, y)) area += 4;
-      sp = Math.sqrt(area / N / .866) * 1.003;
-      for (v = 8; v < H - 8; v += sp * .866, row++) for (u = 8 + (row % 2) * sp / 2; u < W - 8; u += sp) if (on(Math.round(u), Math.round(v))) p.push([(u + (rnd() - .5) * sp * .35 - W / 2) / (W / 2), (H / 2 - v - (rnd() - .5) * sp * .35) / (W / 2), 0, .86]);
-      return p;
-    }
+  /* ---------- the nanoscale pictures: where every dot belongs. Self-contained, so it can run in the background ---------- */
+  function kit(N) {
+    var TAU = Math.PI * 2, rnd = Math.random, C = Math.cos, I = Math.sin, cl = function (x, a, b) { return x < a ? a : x > b ? b : x; };
     /* small builders: each returns one dot x, y, z, light */
     function box(cx, cy, cz, w, h, d, l) { var e = rnd() < .34, s = [rnd() - .5, rnd() - .5, rnd() - .5], a = Math.floor(rnd() * 3), b = (a + 1 + Math.floor(rnd() * 2)) % 3; s[a] = rnd() < .5 ? -.5 : .5; if (e) s[b] = rnd() < .5 ? -.5 : .5; return [cx + s[0] * w, cy + s[1] * h, cz + s[2] * d, e ? Math.min(1, l * 2.1) : l]; }
     function lot(list) { var t = 0, acc = list.map(function (q) { return t += q[0]; }); return function () { var r = rnd() * t, k = 0; while (acc[k] < r) k++; return list[k][1](); }; }
@@ -157,11 +149,43 @@
       ["Upright", "Carrying heat from one side to the other", forest, "forest"],
       ["A dense felt", "Shielding, in development", felt, "felt"]];
 
+    return { LIST: LIST, build: function (key) {
+      var f = LIST.filter(function (q) { return q[3] === key; })[0] || LIST[2], sc = f[2](), p = picture(sc), a = new Float32Array(N * 4), i, j, q;
+      for (i = p.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); q = p[i]; p[i] = p[j]; p[j] = q; }
+      for (i = 0; i < N; i++) a.set(p[i % p.length], i * 4);
+      return { d: a, a: sc.a, tilt: sc.tilt };
+    } };
+  }
+  /* pictures are worked out beside the page, so scrolling and the moving dots never wait for them */
+  function pictures(K, N, keys, done) {
+    function here() { var i = 0; (function next() { if (i < keys.length) { done(keys[i], K.build(keys[i])); i++; window.setTimeout(next, 300); } })(); }
+    try {
+      var url = URL.createObjectURL(new Blob(["var kit=" + kit.toString() + ";onmessage=function(e){var K=kit(e.data.N);e.data.keys.forEach(function(k){var r=K.build(k);r.key=k;postMessage(r,[r.d.buffer]);});close();};"], { type: "text/javascript" })), w = new Worker(url), got = 0;
+      w.onmessage = function (e) { got++; done(e.data.key, e.data); if (got === keys.length) URL.revokeObjectURL(url); };
+      w.onerror = function () { if (!got) here(); };
+      w.postMessage({ N: N, keys: keys });
+    } catch (err) { here(); }
+  }
+
+  /* ---------- particles with weight, springs and a wind: the logo, the nine views, or one of them ---------- */
+  function sim(el, mode) {
+    var N = PHONE ? 24000 : mode === "logo" ? 62000 : 84000, C = Math.cos, I = Math.sin, foot = document.querySelector(".hc-footer"), cap = null;
+    var W = PHONE ? 1600 : 2400, H = Math.round(W * 3209 / 6004);
+    function logo(d) {
+      var on = function (x, y) { return d[(y * W + x) * 4 + 3] > 120; }, area = 0, p = [], x, y, u, v, row = 0, sp;
+      for (y = 8; y < H - 8; y += 2) for (x = 8; x < W - 8; x += 2) if (on(x, y)) area += 4;
+      sp = Math.sqrt(area / N / .866) * 1.003;
+      for (v = 8; v < H - 8; v += sp * .866, row++) for (u = 8 + (row % 2) * sp / 2; u < W - 8; u += sp) if (on(Math.round(u), Math.round(v))) p.push([(u + (rnd() - .5) * sp * .35 - W / 2) / (W / 2), (H / 2 - v - (rnd() - .5) * sp * .35) / (W / 2), 0, .86]);
+      return p;
+    }
+    var K = kit(N), LIST = K.LIST;
+
     /* a real particle simulation: every dot has a place, a speed and a spring to its target; a wind field carries whatever is loose */
     var vs = "attribute vec3 p,w; attribute vec2 l; uniform float lag,fade; uniform vec3 m[3];\n" +
       "void main(){ float sp=length(w); vec3 q=p-w*lag; float a=lag>0.?fade*smoothstep(3.,14.,sp):1.; float f=.74+.38*step(.35,fract(l.y*19.7+floor(t*9.+l.y*9.)*.37)); put(q,"+(mode === "logo" ? ".60" : ".80")+"+.24*l.y,vec3(l.x*f*a)); }";
     stage(el, vs, function (o) {
       var gl = o.gl, S = null, at = 0, clock = 0, phase = 2, shown = -1, i;
+      var blank = { d: new Float32Array(N * 4), k: 0, hold: 1 };
       var P = new Float32Array(N * 3), V = new Float32Array(N * 3), Z = new Float32Array(N * 2), R = new Float32Array(N), Q = new Float32Array(N), free = new Float32Array(N), bP = gl.createBuffer(), bV = gl.createBuffer(), bZ = gl.createBuffer();
       for (i = 0; i < N; i++) { R[i] = rnd(); Q[i] = rnd(); P[i * 3] = (rnd() - .5) * 64; P[i * 3 + 1] = (rnd() - .5) * 28; P[i * 3 + 2] = (rnd() - .5) * 10; Z[i * 2 + 1] = rnd(); }
       function load(p) { var a = new Float32Array(N * 4), i, j, q; for (i = p.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); q = p[i]; p[i] = p[j]; p[j] = q; } for (i = 0; i < N; i++) a.set(p[i % p.length], i * 4); return a; }
@@ -173,12 +197,14 @@
         };
         im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(doc));
       }).catch(function () {});
-      else if (mode === "view") { var one = LIST.filter(function (f) { return f[3] === el.getAttribute("data-view"); })[0] || LIST[2], sc1 = one[2](); S = [{ d: load(picture(sc1)), a0: sc1.a, tilt: sc1.tilt, k: 1, hold: 1e9 }]; }
+      else if (mode === "view") pictures(K, N, [el.getAttribute("data-view")], function (key, q) { S = [{ d: q.d, a0: q.a, tilt: q.tilt, k: 1, hold: 1e9 }]; });
       else {
         cap = document.createElement("div"); cap.className = "hx-cap"; cap.innerHTML = "<b></b><span></span><i></i>"; el.appendChild(cap);
-        /* the first picture now, the rest one by one so the page never stalls */
-        var next = 0, all = []; (function more() { var f = LIST[next++], sc = f[2](); all.push({ d: load(picture(sc)), a0: sc.a, tilt: sc.tilt, k: 1, hold: 4.2, name: f[0], what: f[1] }); S = all; if (next < LIST.length) window.setTimeout(more, 260); })();
         cap.lastChild.innerHTML = LIST.map(function () { return "<u></u>"; }).join("");
+        pictures(K, N, LIST.map(function (f) { return f[3]; }), function (key, q) {
+          var f = LIST.filter(function (f) { return f[3] === key; })[0];
+          (S = S || []).push({ d: q.d, a0: q.a, tilt: q.tilt, k: 1, hold: 4.2, name: f[0], what: f[1] });
+        });
       }
       /* the wind: a steady drift to the right in gusts, with eddies rolling along in it */
       var GX = 56, GY = 30, GU = new Float32Array(GX * GY), GV = new Float32Array(GX * GY);
@@ -192,15 +218,15 @@
       }
       return function (dt) {
         if (mode === "logo" && foot) { var full = el.offsetHeight + foot.offsetHeight; if (o.full !== full) { o.full = full; gl.canvas.style.height = full + "px"; } }
-        if (!S) return; var t = o.t, X = o.hw * 1.18, Y = o.hh * 1.25; clock += dt; wind(t, X, Y);
+        var wait = !S, t = o.t, X = o.hw * 1.18, Y = o.hh * 1.25; clock += dt; wind(t, X, Y); if (wait) clock = 0;                  /* until the first picture is ready the dots blow about loose */
         /* phase 0: the shape stands. 1: the wind takes it. 2: the next one gathers */
-        var s = S[at];
-        if (phase === 0 && clock > s.hold) { phase = 1; clock = 0; }
+        var s = wait ? blank : S[at];
+        if (wait) phase = 2; else if (phase === 0 && clock > s.hold) { phase = 1; clock = 0; }
         else if (phase === 1 && clock > 1.9) { phase = 2; clock = 0; at = (at + 1) % S.length; s = S[at]; s.a = s.a0 || 0; }
         else if (phase === 2 && clock > 1.7) { phase = 0; clock = 0; }
         s.a = (s.a0 || 0) + (s.k ? .16 * Math.sin(t * .45) : 0);
-        var now = phase === 0 || phase === 2 && clock > .6 ? at : -2;
-        if (cap && now !== shown) { shown = now; var z = S[now]; cap.className = z ? "hx-cap is-on" : "hx-cap"; if (z) { cap.children[0].textContent = z.name; cap.children[1].textContent = z.what; Array.prototype.forEach.call(cap.lastChild.children, function (e, i) { e.className = i === now ? "is-on" : ""; }); } }
+        var now = wait ? -2 : phase === 0 || phase === 2 && clock > .6 ? at : -2;
+        if (cap && now !== shown) { shown = now; var z = S && S[now]; cap.className = z ? "hx-cap is-on" : "hx-cap"; if (z) { cap.children[0].textContent = z.name; cap.children[1].textContent = z.what; Array.prototype.forEach.call(cap.lastChild.children, function (e, i) { e.className = i === now ? "is-on" : ""; }); } }
         var sc = Math.min(o.hw * .86, 25), f = s.k ? Math.max(sc * .90, o.hw * .86) : Math.min(o.hw * .66, o.hh * .70), oy = s.k ? 0 : o.hh * .40, ca = C(s.a), sa = I(s.a), cb = C(s.tilt || 0), sb = I(s.tilt || 0), D = s.d, k3 = s.k, damp = Math.exp(-dt * 4.4), m = o.trail[0], ms = m[2], sx = (GX - 1) / (2 * X), sy = (GY - 1) / (2 * Y), shed = dt * (k3 ? .020 : .012);
         for (var i = 0; i < N; i++) {
           var j = i * 3, q = i * 4, x = P[j], y = P[j + 1], z = P[j + 2], vx = V[j], vy = V[j + 1], vz = V[j + 2];
@@ -209,7 +235,7 @@
           if (k3) { var rx = hx * ca + hz * sa, rz = hz * ca - hx * sa; hx = rx; hz = rz * cb + hy * sb; hy = hy * cb - rz * sb; }
           /* the wind starts at the downwind side and eats its way back; the next shape fills in from the side the wind comes from */
           var home = phase === 0 || (phase === 1 ? clock < (.5 - D[q] * .5) * .9 + Q[i] * .45 : clock > (.5 + D[q] * .5) * .45 + Q[i] * .55);
-          if (R[i] > .955) home = false;
+          if (wait || R[i] > .955) home = false;
           if (home && phase === 0 && free[i] <= 0 && rnd() < shed) free[i] = .7 + rnd() * 1.5; if (free[i] > 0) { free[i] -= dt; home = false; }
           if (home) {
             var K = 24, fl = (k3 ? .42 : .36) * (.94 + .12 * R[i]), ux = GU[gi] - 9, uy = GV[gi];                                        /* standing shapes still flutter as the gusts pass */
