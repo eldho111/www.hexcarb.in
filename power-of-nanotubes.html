@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
-  <script>try{var t=localStorage.getItem("hc-theme-mode");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <noscript><style>.hc-reveal,.hc-word{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg?v=20261202e" />
   <link rel="manifest" href="/assets/icons/site.webmanifest" />
@@ -26,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261203d" />
-  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261217k" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-design-system.css?v=20261218g" />
+  <link rel="stylesheet" href="/assets/css/hexcarb-components.css?v=20261218g" />
   <link rel="stylesheet" href="/assets/css/hexcarb-signature.css?v=20261202e" />
 
   <script type="application/ld+json">
@@ -80,16 +79,18 @@
   </header>
 
   <main id="main-content">
-    <section class="hc-page-hero hc-page-hero--scene">
-      <div class="hc-3d hc-page-hero-scene" data-hc-3d="nanotube"></div>
-      <div class="container hc-reveal">
+    <section class="hx-dark hx-open" data-scene="nano">
+      <div class="container hx-open-in hc-reveal">
         <span class="hc-kicker">Why Nanotubes</span>
         <h1>See what one nanotube can do.</h1>
         <p>One sheet of carbon atoms, rolled into a tube. Five properties no other material combines.</p>
-        <p class="hc-subtle-note">Figures are single-tube laboratory values; composite performance depends on dispersion quality, loading and interface.</p>
-        <p class="hc-subtle-note"><a class="hc-inline-link" href="/history-of-advanced-nanomaterials.html">Read the history of advanced nanomaterials →</a></p>
       </div>
     </section>
+
+    <div class="container hx-under">
+      <p class="hc-subtle-note">Figures are single-tube laboratory values; composite performance depends on dispersion quality, loading and interface.</p>
+      <p class="hc-subtle-note"><a class="hc-inline-link" href="/history-of-advanced-nanomaterials.html">Read the history of advanced nanomaterials →</a></p>
+    </div>
 
     <section class="hc-prop" id="scale">
       <div class="container hc-prop-row">
@@ -108,7 +109,7 @@
       </div>
     </section>
 
-    <section class="hc-prop" id="strength">
+    <section class="hc-prop hx-night" id="strength">
       <div class="container hc-prop-row">
         <div class="hc-prop-copy hc-reveal">
           <span class="hc-prop-num">02 / Strength</span>
@@ -146,6 +147,14 @@
       </div>
     </section>
 
+    <section class="hx-dark hx-touch" data-scene="network">
+      <div class="container hx-touch-in hc-reveal">
+        <span class="hc-kicker">Try it</span>
+        <h2>Touch the network.</h2>
+        <p>Where tubes meet, current crosses from one to the next. Click anywhere, then take tubes away and watch the path break.</p>
+      </div>
+    </section>
+
     <section class="hc-prop" id="thermal">
       <div class="container hc-prop-row">
         <div class="hc-prop-copy hc-reveal">
@@ -165,7 +174,7 @@
       </div>
     </section>
 
-    <section class="hc-prop" id="flex">
+    <section class="hc-prop hx-night" id="flex">
       <div class="container hc-prop-row">
         <div class="hc-prop-copy hc-reveal">
           <span class="hc-prop-num">05 / Flexibility</span>
@@ -184,7 +193,7 @@
       </div>
     </section>
 
-    <section class="hc-section hc-soft-bg" id="real-world">
+    <section class="hc-section hx-night" id="real-world">
       <div class="container">
         <div class="hc-head hc-reveal">
           <span class="hc-kicker">In use</span>
@@ -298,10 +307,11 @@
   </footer>
 
   <script src="/assets/js/hexcarb-config.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-ui.js?v=20261203d"></script>
+  <script src="/assets/js/hexcarb-ui.js?v=20261217z"></script>
   <script src="/assets/js/hexcarb-signature.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-film.js?v=20261217h"></script>
+  <script src="/assets/js/hexcarb-film.js?v=20261218g"></script>
   <script src="/assets/js/hexcarb-3d.js?v=20261202e"></script>
-  <script src="/assets/js/hexcarb-dots.js?v=20261217q"></script>
+  <script src="/assets/js/hexcarb-dots.js?v=20261217u"></script>
+  <script src="/assets/js/hexcarb-scenes.js?v=20261218g"></script>
 </body>
 </html>

@@ -76,102 +76,10 @@
     return {};
   }
 
-  function getThemeStorageKey() {
-    return "hc-theme-mode";
-  }
-
-  function getStoredTheme() {
-    try {
-      return window.localStorage.getItem(getThemeStorageKey());
-    } catch (err) {
-      return null;
-    }
-  }
-
-  function setStoredTheme(theme) {
-    try {
-      window.localStorage.setItem(getThemeStorageKey(), theme);
-    } catch (err) {
-      return;
-    }
-  }
-
-  function getSystemTheme() {
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-
-  function normalizeTheme(theme) {
-    return theme === "dark" ? "dark" : "light";
-  }
-
-  function applyTheme(theme) {
-    var normalized = normalizeTheme(theme);
-    var root = document.documentElement;
-    root.setAttribute("data-theme", normalized);
-    root.style.colorScheme = normalized;
-    return normalized;
-  }
-
-  function updateThemeToggleState(toggle) {
-    if (!toggle) return;
-    var current = normalizeTheme(document.documentElement.getAttribute("data-theme"));
-    var next = current === "dark" ? "light" : "dark";
-    var label = toggle.querySelector("[data-hc-theme-label]");
-
-    toggle.setAttribute("data-theme-mode", current);
-    toggle.setAttribute("aria-pressed", current === "dark" ? "true" : "false");
-    toggle.setAttribute("aria-label", "Switch to " + next + " mode");
-    if (label) {
-      label.textContent = current === "dark" ? "Dark" : "Light";
-    }
-  }
-
+  /* One look for everyone: the pages themselves mix dark and light areas. */
   function initThemeMode() {
-    // Light is the brand default; a visitor's explicit toggle choice wins.
-    var stored = getStoredTheme();
-    var initial = stored === "dark" || stored === "light" ? stored : "light";
-    applyTheme(initial);
-  }
-
-  function initThemeToggle() {
-    var header = document.querySelector(".hc-header");
-    if (!header) return;
-
-    var navActions = header.querySelector(".hc-nav-actions");
-    if (!navActions) return;
-
-    var menuButton = navActions.querySelector("[data-hc-menu-btn]");
-    var toggle = navActions.querySelector("[data-hc-theme-toggle]");
-
-    if (!toggle) {
-      toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "hc-theme-toggle";
-      toggle.setAttribute("data-hc-theme-toggle", "true");
-      toggle.innerHTML =
-        '<span class="hc-theme-toggle-track" aria-hidden="true"><span class="hc-theme-toggle-thumb"></span></span>' +
-        '<span class="hc-theme-toggle-label" data-hc-theme-label></span>';
-
-      if (menuButton && menuButton.parentNode === navActions) {
-        navActions.insertBefore(toggle, menuButton);
-      } else {
-        navActions.appendChild(toggle);
-      }
-    }
-
-    updateThemeToggleState(toggle);
-    toggle.addEventListener("click", function () {
-      var current = normalizeTheme(document.documentElement.getAttribute("data-theme"));
-      var next = current === "dark" ? "light" : "dark";
-
-      applyTheme(next);
-      setStoredTheme(next);
-      updateThemeToggleState(toggle);
-      track("hc_theme_toggle", {
-        mode: next,
-        page: window.location.pathname
-      });
-    });
+    document.documentElement.setAttribute("data-theme", "light");
+    document.documentElement.style.colorScheme = "light";
   }
 
   function appendQueryParams(url, params) {
@@ -1082,7 +990,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     initGA();
     initHeader();
-    initThemeToggle();
     initReveal();
     initHeroCycle();
     initMonumentGrid();

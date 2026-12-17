@@ -756,3 +756,55 @@
 .hc-history-confidence-emerging {
   color: var(--hc-text-muted);
 }
+
+/* the same cards inside a dark area of the page */
+.hx-night .hc-history-hero-panel,
+.hx-night .hc-history-stat-panel,
+.hx-night .hc-history-growth-panel,
+.hx-night .hc-history-pictorial-panel,
+.hx-night .hc-history-rail,
+.hx-night .hc-history-card,
+.hx-night .hc-history-era-card,
+.hx-night .hc-history-fact-card,
+.hx-night .hc-history-gap-card,
+.hx-night .hc-history-map-grid .hc-card,
+.hx-night .hc-history-app-grid .hc-card,
+.hx-night .hc-history-relevance-grid .hc-card,
+.hx-night .hc-history-ref-group,
+.hx-night .hc-history-cta {
+  background: rgba(17, 17, 17, 0.76);
+  border-color: rgba(106, 106, 106, 0.72);
+}
+
+.hx-night .hc-history-shape {
+  border-color: rgba(134, 134, 134, 0.72);
+  background: rgba(23, 23, 23, 0.84);
+}
+
+.hx-night .hc-history-year-pill,
+.hx-night .hc-history-sup {
+  background: rgba(23, 23, 23, 0.84);
+  border-color: rgba(110, 110, 110, 0.72);
+  color: var(--hc-text);
+}
+
+.hx-night .hc-history-breakthrough {
+  background: rgba(112, 112, 112, 0.2);
+  border-color: rgba(175, 175, 175, 0.5);
+  color: #bdbdbd;
+}
+
+.hx-night .hc-history-progress-track,
+.hx-night .hc-history-era-track {
+  background: rgba(161, 161, 161, 0.2);
+}
+
+.hx-night .hc-history-marker-dot {
+  border-color: rgba(134, 134, 134, 0.7);
+  background: rgba(109, 109, 109, 0.35);
+}
+.hx-night .hc-history-growth-panel,
+.hx-night .hc-history-pictorial-panel,
+.hx-night .hc-history-map-grid .hc-card,
+.hx-night .hc-history-relevance-grid .hc-card,
+.hx-night .hc-history-gap-card { background: #121212; border-color: #2a2a2a; box-shadow: none; }

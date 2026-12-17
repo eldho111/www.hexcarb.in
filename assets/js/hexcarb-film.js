@@ -10,7 +10,7 @@
 
   var HERO = "/assets/media/hero-film/";
   var BASE = "/assets/media/loops/";
-  var STAMP = "?v=20261217h";
+  var STAMP = "?v=20261218g";
   var LOOPS = { dispersion: 1, debundle: 1, fibre: 1, tim: 1, hybrid: 1, shield: 1, nanotube: 1, mwcnt: 1,
                 stretch: 1, current: 1, heat: 1, bend: 1, "use-battery": 1, "use-concrete": 1, "use-film": 1,
                 "use-textile": 1, "use-composite": 1, "use-sport": 1, "use-water": 1, "use-lightning": 1 };
@@ -18,6 +18,7 @@
   var PAGES = { "use-battery": "battery", fibre: "fibers", "use-film": "thin-films", tim: "thermal-interface-materials", shield: "emi-shielding", "use-composite": "esd-protection" };
   var SHARP = { "use-battery": 1, shield: 1, fibre: 1, "use-film": 1, "use-composite": 1 };                /* films rendered at full HD, 24 frames a second */
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HOVER = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var PHONE = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
   if (!document.createElement("video").canPlayType) return;
 
@@ -235,7 +236,28 @@
       }
       raf = window.requestAnimationFrame(paint);
     }
-    watch.observe(el);
+    if (!HOVER) { watch.observe(el); return; }
+    /* with a mouse: the panel rests on its picture and moves only while the pointer is on its card */
+    var card = el.closest(".hc-work-panel") || el, off = 0;
+    function on() {
+      window.clearTimeout(off);
+      el.hcSeen = true;
+      v.muted = true;
+      if (v.preload === "none") v.preload = "auto";
+      v.play().catch(function () {});
+      if (drawn) cv.classList.add("is-on");
+    }
+    function rest() {
+      cv.classList.remove("is-on");                            /* fades back to the picture, which is the first frame */
+      off = window.setTimeout(function () { el.hcSeen = false; v.pause(); tries = 0; jump(); drawn = false; }, 420);
+    }
+    card.addEventListener("pointerenter", on);
+    card.addEventListener("pointerleave", rest);
+    card.addEventListener("focusin", on);
+    card.addEventListener("focusout", rest);
+    new IntersectionObserver(function (e, io) {                /* fetched when it comes into view, so it starts at once */
+      if (e[e.length - 1].isIntersecting) { v.preload = "auto"; io.disconnect(); }
+    }, { rootMargin: "200px" }).observe(el);
   }
 
   var playing = null;
